@@ -39,50 +39,68 @@ const containerDiv = document.querySelector(".container");
 
 function renderMovieData(data) {
   const movie = data
-    .map((item) => `
+    .map(
+      (item) => `
     <div class='card'>
      <img src=${item.img} alt="">
      <h4>${item.title}</h4>
      <p>${item.language}</p>
     </div>`,
-  ).join("");
+    )
+    .join("");
   containerDiv.innerHTML = movie;
 }
 
 renderMovieData(movieData);
 
-const searchText = document.querySelector(".search-box");
 const resultContainer = document.querySelector(".result-container");
 const searchBox = document.querySelector(".search-box");
+const suggestionDiv = document.querySelector(".suggestion");
 
 searchBox.addEventListener("input", function () {
-  const searchValue = searchText.value.trim();
+  const searchValue = searchBox.value.trim();
 
   const result = movieData.filter((movie) => {
     return movie.title.toLowerCase().includes(searchValue.toLowerCase());
   });
-  
+
+  if (searchValue.length !== 0) {
+    suggestionDiv.style = "display: grid";
+    suggestionDiv.innerHTML = result
+      .map((item) => `<div>${item.title}</div>`)
+      .join("");
+  } else {
+    suggestionDiv.innerHTML = ''
+    suggestionDiv.style = "display: none";
+  }
 
   function searchResult(data) {
-    const searchMovie = data.map((item) => `
+    const searchMovie = data
+      .map(
+        (item) => `
       <div class='card'>
       <img src=${item.img} alt="">
       <h4>${item.title}</h4>
      <p>${item.language}</p>
      </div>`,
-    ).join("");
+      )
+      .join("");
     resultContainer.innerHTML = searchMovie;
   }
 
-if (searchValue.length === 0) {
-  resultContainer.style = 'display: none'
-}else {
-  if (result.length === 0) {
-    resultContainer.innerHTML = 'Movie Not Found'
-    resultContainer.style = 'display: grid'
-  }else{
-    searchResult(result)
-    resultContainer.style = 'display: grid'
+  if (searchValue.length === 0) {
+    resultContainer.style = "display: none";
+  } else {
+    if (result.length === 0) {
+      resultContainer.innerHTML = "Movie Not Found";
+      resultContainer.style = "display: grid";
+    } else {
+      searchResult(result);
+      resultContainer.style = "display: grid";
+    }
   }
-}
 });
+
+ suggestionDiv.addEventListener("click", function (event) {
+      searchBox.value = event.target.innerHTML;
+    });
