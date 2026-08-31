@@ -37,6 +37,7 @@ const movieData = [
 
 const containerDiv = document.querySelector(".container");
 
+// render movies from data
 function renderMovieData(data) {
   const movie = data
     .map(
@@ -57,37 +58,27 @@ const resultContainer = document.querySelector(".result-container");
 const searchBox = document.querySelector(".search-box");
 const suggestionDiv = document.querySelector(".suggestion");
 
+// search logic
 searchBox.addEventListener("input", function () {
   const searchValue = searchBox.value.trim();
 
+  // filter movies based on the search value
   const result = movieData.filter((movie) => {
     return movie.title.toLowerCase().includes(searchValue.toLowerCase());
   });
 
+  // check the condition before displaying suggestions
   if (searchValue.length !== 0) {
     suggestionDiv.style = "display: grid";
     suggestionDiv.innerHTML = result
       .map((item) => `<div>${item.title}</div>`)
       .join("");
   } else {
-    suggestionDiv.innerHTML = ''
+    suggestionDiv.innerHTML = "";
     suggestionDiv.style = "display: none";
   }
 
-  function searchResult(data) {
-    const searchMovie = data
-      .map(
-        (item) => `
-      <div class='card'>
-      <img src=${item.img} alt="">
-      <h4>${item.title}</h4>
-     <p>${item.language}</p>
-     </div>`,
-      )
-      .join("");
-    resultContainer.innerHTML = searchMovie;
-  }
-
+  // check the condition and display the search result
   if (searchValue.length === 0) {
     resultContainer.style = "display: none";
   } else {
@@ -101,6 +92,29 @@ searchBox.addEventListener("input", function () {
   }
 });
 
- suggestionDiv.addEventListener("click", function (event) {
-      searchBox.value = event.target.innerHTML;
-    });
+// suggestion click handler
+suggestionDiv.addEventListener("click", function (event) {
+  searchBox.value = event.target.innerHTML;
+  const searchFilterResult = movieData.filter((movie) => {
+    return movie.title.toLowerCase().includes(searchBox.value.toLowerCase());
+  });
+  console.log(searchFilterResult);
+  suggestionDiv.style = "display:none";
+
+  searchResult(searchFilterResult);
+});
+
+// search result render
+function searchResult(data) {
+  const searchMovie = data
+    .map(
+      (item) => `
+      <div class='card'>
+      <img src=${item.img} alt="">
+      <h4>${item.title}</h4>
+     <p>${item.language}</p>
+     </div>`,
+    )
+    .join("");
+  resultContainer.innerHTML = searchMovie;
+}
