@@ -6,8 +6,8 @@
 
 body {
   min-height: 100vh;
-  background: #0f0f0f;
-  color: #fff;
+  background: #f5f5f5;
+  color: #222;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -21,7 +21,7 @@ body {
   align-items: center;
   width: 100%;
   padding: 35px 20px;
-  background: #111;
+  background: #ffffff;
 }
 
 .search-bar label {
@@ -35,23 +35,23 @@ body {
   flex: 1;
   height: 52px;
   padding: 0 20px;
-  border: 2px solid #333;
+  border: 2px solid #ddd;
   border-right: none;
   border-radius: 30px 0 0 30px;
   outline: none;
   font-size: 16px;
-  background: #1c1c1c;
-  color: #fff;
+  background: #ffffff;
+  color: #222;
   transition: 0.3s ease;
 }
 
 .search-box::placeholder {
-  color: #888;
+  color: #999;
 }
 
 .search-box:focus {
   border-color: #e50914;
-  background: #222;
+  background: #ffffff;
 }
 
 /* =========================
@@ -93,17 +93,23 @@ body {
 ========================= */
 
 .card {
-  background: #181818;
+  background: #ffffff;
   border-radius: 12px;
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-  transition: 0.3s ease;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
   cursor: pointer;
 }
 
 .card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .card img {
@@ -111,7 +117,8 @@ body {
   height: 320px;
   object-fit: cover;
   display: block;
-  transition: 0.3s ease;
+
+  transition: transform 0.3s ease;
 }
 
 .card:hover img {
@@ -121,20 +128,22 @@ body {
 .card h4 {
   margin: 15px 15px 0;
   font-size: 18px;
-  color: #fff;
+  color: #222;
 }
 
 .card p {
   margin: 7px 15px 15px;
-  color: #aaa;
+  color: #777;
   font-size: 14px;
 }
 
 /* =========================
    SEARCH RESULTS
 ========================= */
+
 .result-container {
   display: none;
+
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
 
@@ -144,16 +153,17 @@ body {
   margin: 10px auto 40px;
   padding: 25px;
 
-  background: #181818;
-  border: 1px solid #2d2d2d;
+  background: #ffffff;
+  border: 1px solid #ddd;
   border-radius: 16px;
 
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
 
   position: relative;
 }
 
 /* Search Results ka heading jaisa effect */
+
 .result-container::before {
   content: "Search Results";
   position: absolute;
@@ -170,8 +180,9 @@ body {
   font-size: 13px;
   font-weight: 600;
 
-  box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+  box-shadow: 0 5px 15px rgba(229, 9, 20, 0.25);
 }
+
 /* =========================
    RESULT CARD
 ========================= */
@@ -239,20 +250,25 @@ body {
   }
 }
 
+
+/* =========================
+   SUGGESTION
+========================= */
+
 .suggestion {
   position: absolute;
   top: 92px;
   width: 100%;
   max-width: 550px;
 
-  background: #181818;
-  border: 1px solid #333;
+  background: #ffffff;
+  border: 1px solid #ddd;
   border-radius: 12px;
 
   overflow: hidden;
   z-index: 1000;
 
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* Suggestion list */
@@ -260,10 +276,10 @@ body {
 .suggestion div {
   padding: 13px 18px;
 
-  color: #ddd;
+  color: #333;
   font-size: 15px;
 
-  border-bottom: 1px solid #292929;
+  border-bottom: 1px solid #eee;
 
   cursor: pointer;
   transition: 0.2s ease;
@@ -274,14 +290,17 @@ body {
 }
 
 /* Hover effect */
+
 .suggestion div:hover {
-  background: #252525;
-  color: #fff;
+  background: #fff8df;
+  color: #222;
   padding-left: 23px;
 }
 
 /* Mobile */
+
 @media (max-width: 600px) {
+
   .suggestion {
     width: calc(100% - 30px);
     max-width: none;
@@ -292,4 +311,70 @@ body {
     padding: 12px 15px;
     font-size: 14px;
   }
+}
+
+
+/* =========================
+   BOOK BUTTON
+========================= */
+
+.card .book-btn {
+  position: absolute;
+
+  left: 15px;
+  right: 15px;
+  bottom: 100px;
+
+  width: calc(100% - 30px);
+
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #ffc107;
+  color: #111;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  /* Hidden initially */
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* =========================
+   BUTTON VISIBLE ON HOVER
+========================= */
+
+.card:hover .book-btn {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+/* =========================
+   BUTTON HOVER
+========================= */
+
+.card .book-btn:hover {
+  background: #ffb300;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 18px rgba(255, 193, 7, 0.3);
 }
