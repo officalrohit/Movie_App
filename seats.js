@@ -84,16 +84,23 @@ if (storedCard) {
   const lanTag = document.querySelector('.sidebar p').textContent = cardObj.language
 }
 
+const classicType = document.querySelector('.classic-row .seat-type')
+const primeType = document.querySelector('.prime-row .seat-type')
+const primePlusType = document.querySelector('.prime-plus-row .seat-type')
 
+const filterMovie = movieData.filter((movie) => {
+      return movie.title.toLowerCase().includes(cardObj.title.toLowerCase());
+})
 
-// let tableBody = document.querySelectorAll('.seats tbody')
-  
+filterMovie.map(e => {
+  classicType.innerHTML = `
+  ${e.seat[0].type} (${e.seat[0].price} + GST)
+  `
+  primeType.innerHTML = `
+  ${e.seat[1].type} (${e.seat[1].price} + GST)
+  `
+  primePlusType.innerHTML = `
+  ${e.seat[2].type} (${e.seat[2].price} + GST)
+  `
+})
 
-// tableBody.forEach(e => {
-//   e.addEventListener('click', function (event) {
-//     let cell = event.target.closest('td')
-//     let seatNum = e + cell.innerHTML
-//     console.log(seatNum);
-    
-//   })
-// })

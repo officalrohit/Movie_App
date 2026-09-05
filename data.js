@@ -7,15 +7,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 186.35,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 239.64,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 290.48,
       },
     ],
   },
@@ -27,15 +27,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 255.06,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 286.39,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 310.48,
       },
     ],
   },
@@ -47,15 +47,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 180.45,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 236.56,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 298.60,
       },
     ],
   },
@@ -67,15 +67,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 230.41,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 269.36,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 290.25,
       },
     ],
   },
@@ -87,15 +87,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 190.25,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 242.10,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 279.58,
       },
     ],
   },
@@ -107,15 +107,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 237.98,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 277.45,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 319.47,
       },
     ],
   },
@@ -127,15 +127,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 170.50,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 192.77,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 240.15,
       },
     ],
   },
@@ -147,15 +147,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 245.60,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 265.89,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 290.41,
       },
     ],
   },
@@ -167,15 +167,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 239.58,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 279.06,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 298.08,
       },
     ],
   },
@@ -187,15 +187,15 @@ const movieData = [
     seat: [
       {
         type: "Classic",
-        price: 250,
+        price: 252.03,
       },
       {
         type: "Prime",
-        price: 270,
+        price: 264.09,
       },
       {
         type: "Prime Plus",
-        price: 300,
+        price: 298.75,
       },
     ],
   },
