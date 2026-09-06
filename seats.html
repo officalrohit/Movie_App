@@ -13,9 +13,9 @@
       </div>
       <div class="seats">
         <div class="classic-row">
-          <h3 class="seat-type"></h3>
           <table class="classic-table">
             <tbody>
+              <h3 class="seat-type" id="classic"></h3>
               <tr class="first-row"></tr>
               <tr class="second-row"></tr>
               <tr class="third-row"></tr>
@@ -23,9 +23,9 @@
           </table>
         </div>
         <div class="prime-row">
-          <h3 class="seat-type"></h3>
           <table class="prime-table">
             <tbody>
+              <h3 class="seat-type" id="prime"></h3>
               <tr class="first-row"></tr>
               <tr class="second-row"></tr>
               <tr class="third-row"></tr>
@@ -33,9 +33,9 @@
           </table>
         </div>
         <div class="prime-plus-row">
-          <h3 class="seat-type"></h3>
           <table class="prime-plus-table">
             <tbody>
+              <h3 class="seat-type" id="prime-plus"></h3>
               <tr class="first-row"></tr>
               <tr class="second-row"></tr>
               <tr class="third-row"></tr>
@@ -51,6 +51,28 @@
           <h4></h4>
           <p></p>
         </div>
+        <hr />
+        <div class="seat-info">
+          <span>Seat Info</span>
+          <p></p>
+          <p class="selected-seats"></p>
+        </div>
+        <hr />
+        <div class="tickets">
+          <span>Tickets</span>
+        </div>
+      </div>
+    </div>
+    <div class="popup-wrapper">
+      <div class="alert-box">
+        <h3>
+          Seat Selection in different category<br />
+          is not allowed.
+        </h3>
+
+        <div class="divider"></div>
+
+        <button class="ok-btn">OK</button>
       </div>
     </div>
     <script type="module" src="seats.js"></script>

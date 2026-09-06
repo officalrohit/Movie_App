@@ -27,9 +27,15 @@ const classicThirdRow = document.querySelector(".classic-table .third-row");
 const primeFirstRow = document.querySelector(".prime-table .first-row");
 const primeSecondRow = document.querySelector(".prime-table .second-row");
 const primeThirdRow = document.querySelector(".prime-table .third-row");
-const primePlusFirstRow = document.querySelector(".prime-plus-table .first-row");
-const primePlusSecondRow = document.querySelector(".prime-plus-table .second-row");
-const primePlusThirdRow = document.querySelector(".prime-plus-table .third-row");
+const primePlusFirstRow = document.querySelector(
+  ".prime-plus-table .first-row",
+);
+const primePlusSecondRow = document.querySelector(
+  ".prime-plus-table .second-row",
+);
+const primePlusThirdRow = document.querySelector(
+  ".prime-plus-table .third-row",
+);
 
 const classicRowA = ["A"];
 const classicRowB = ["B"];
@@ -54,53 +60,62 @@ function createRow() {
     primePlusRowC.push(i);
   }
 
-  classicFirstRow.innerHTML = classicRowA.map((a) => `<td>${a}</td>`,).join("");
+  classicFirstRow.innerHTML = classicRowA.map((a) => `<td>${a}</td>`).join("");
 
-  classicSecondRow.innerHTML = classicRowB.map((b) => `<td>${b}</td>`,).join("");
+  classicSecondRow.innerHTML = classicRowB.map((b) => `<td>${b}</td>`).join("");
 
-  classicThirdRow.innerHTML = classicRowC.map((c) => `<td>${c}</td>`,).join("");
+  classicThirdRow.innerHTML = classicRowC.map((c) => `<td>${c}</td>`).join("");
 
-  primeFirstRow.innerHTML = primeRowA.map((d) => `<td>${d}</td>`,).join("");
+  primeFirstRow.innerHTML = primeRowA.map((d) => `<td>${d}</td>`).join("");
 
-  primeSecondRow.innerHTML = primeRowB.map((e) => `<td>${e}</td>`,).join("");
+  primeSecondRow.innerHTML = primeRowB.map((e) => `<td>${e}</td>`).join("");
 
-  primeThirdRow.innerHTML = primeRowC.map((f) => `<td>${f}</td>`,).join("");
+  primeThirdRow.innerHTML = primeRowC.map((f) => `<td>${f}</td>`).join("");
 
-  primePlusFirstRow.innerHTML = primePlusRowA.map((g) => `<td>${g}</td>`,).join("");
+  primePlusFirstRow.innerHTML = primePlusRowA
+    .map((g) => `<td>${g}</td>`)
+    .join("");
 
-  primePlusSecondRow.innerHTML = primePlusRowB.map((h) => `<td>${h}</td>`,).join("");
+  primePlusSecondRow.innerHTML = primePlusRowB
+    .map((h) => `<td>${h}</td>`)
+    .join("");
 
-  primePlusThirdRow.innerHTML = primePlusRowC.map((i) => `<td>${i}</td>`,).join("");
+  primePlusThirdRow.innerHTML = primePlusRowC
+    .map((i) => `<td>${i}</td>`)
+    .join("");
 }
 createRow();
 
-let storedCard = localStorage.getItem('card')
+let storedCard = localStorage.getItem("card");
 
-const cardObj = JSON.parse(storedCard)
+const cardObj = JSON.parse(storedCard);
 
 if (storedCard) {
-  const imageTag = document.querySelector('.sidebar img').src = cardObj.image
-  const titleTag = document.querySelector('.sidebar h4').textContent = cardObj.title
-  const lanTag = document.querySelector('.sidebar p').textContent = cardObj.language
+  const imageTag = (document.querySelector(".sidebar img").src = cardObj.image);
+  const titleTag = (document.querySelector(".sidebar h4").textContent =
+    cardObj.title);
+  const lanTag = (document.querySelector(".sidebar p").textContent =
+    cardObj.language);
 }
 
-const classicType = document.querySelector('.classic-row .seat-type')
-const primeType = document.querySelector('.prime-row .seat-type')
-const primePlusType = document.querySelector('.prime-plus-row .seat-type')
+const classicType = document.querySelector(".classic-row .seat-type");
+const primeType = document.querySelector(".prime-row .seat-type");
+const primePlusType = document.querySelector(".prime-plus-row .seat-type");
 
 const filterMovie = movieData.filter((movie) => {
-      return movie.title.toLowerCase().includes(cardObj.title.toLowerCase());
-})
+  return movie.title.toLowerCase().includes(cardObj.title.toLowerCase());
+});
 
-filterMovie.map(e => {
+filterMovie.map((e) => {
   classicType.innerHTML = `
   ${e.seat[0].type} (${e.seat[0].price} + GST)
-  `
+  `;
   primeType.innerHTML = `
   ${e.seat[1].type} (${e.seat[1].price} + GST)
-  `
+  `;
   primePlusType.innerHTML = `
   ${e.seat[2].type} (${e.seat[2].price} + GST)
-  `
-})
+  `;
+});
 
+export { filterMovie };

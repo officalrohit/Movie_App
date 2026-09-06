@@ -3,7 +3,7 @@
 ========================= */
 
 .days {
- display: flex;
+  display: flex;
   justify-content: center;
   align-items: center;
   margin: 25px auto;
@@ -33,7 +33,6 @@
   transition: all 0.25s ease;
 }
 
-
 /* Hover */
 
 #select-day:hover {
@@ -41,14 +40,12 @@
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-
 /* Focus */
 
 #select-day:focus {
   border-color: #ffb700;
   box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
 }
-
 
 /* Options */
 
@@ -59,7 +56,6 @@
   padding: 12px;
   font-size: 16px;
 }
-
 
 /* Selected option */
 #select-day option:checked {
@@ -72,15 +68,13 @@
 ========================= */
 
 @media (max-width: 600px) {
-
   #select-day {
-     width: 90%;
+    width: 90%;
     max-width: 280px;
     height: 48px;
     font-size: 15px;
   }
 }
-
 
 /* =========================
    CLASSIC ROW AND PRIME ROW
@@ -92,8 +86,8 @@
   align-items: center;
 }
 
- .prime-row,
- .prime-plus-row,
+.prime-row,
+.prime-plus-row,
 .classic-row {
   width: 100%;
   display: flex;
@@ -102,18 +96,16 @@
   padding: 20px 10px;
 }
 
-
 /* =========================
    CLASSIC TABLE AND PRIME ROW
 ========================= */
 .prime-table,
 .prime-plus-table,
-.classic-table  {
+.classic-table {
   border-collapse: separate;
   border-spacing: 5px 10px;
   font-family: Arial, Helvetica, sans-serif;
 }
-
 
 /* =========================
    ROW
@@ -123,7 +115,6 @@
 .classic-table tr {
   height: 32px;
 }
-
 
 /* =========================
    TABLE CELL
@@ -156,7 +147,6 @@
     border-color 0.2s ease;
 }
 
-
 /* =========================
    HOVER
 ========================= */
@@ -173,13 +163,11 @@
   box-shadow: 0 5px 10px rgba(255, 193, 7, 0.35);
 }
 
-
 /* =========================
    MOBILE
 ========================= */
 
 @media (max-width: 600px) {
-
   .classic-table {
     border-spacing: 4px 8px;
   }
@@ -192,41 +180,39 @@
 }
 
 .sidebar {
-    width: 100%;
-    height: 100%;
-    max-width: 500px;
-    min-height: 150px;
-    padding: 14px 18px;
-    box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: 500px;
+  min-height: 150px;
+  padding: 14px 18px;
+  box-sizing: border-box;
 
-    display: grid;
-    grid-template-columns: 75px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 20px;
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
 
-    border: 1px solid #ddd;
-    background-color: #fff;
-
+  background-color: #fff;
 }
 
 /* Movie Image */
 .sidebar img {
-    width: 75px;
-    height: 112px;
-    object-fit: cover;
-    grid-column: 1;
-    grid-row: 1 / 3;
+  width: 75px;
+  height: 112px;
+  object-fit: cover;
+  grid-column: 1;
+  grid-row: 1 / 3;
 }
 
 /* Movie Title */
 .sidebar h4 {
-    margin: 2px 0 10px;
-    padding: 0;
+  margin: 2px 0 10px;
+  padding: 0;
 
-    font-size: 16px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #111;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #111;
 }
 
 .seat-selection-container {
@@ -237,8 +223,92 @@
   position: absolute;
   right: 20px;
   top: 20px;
+  border: 1px solid #ddd;
 }
 
 .booking-sidebar h3 {
   margin: 0 0 10px 0;
+}
+
+.booking-sidebar hr {
+  width: 90%;
+}
+.tickets,
+.seat-info {
+  margin-left: 20px;
+}
+
+.selected-seats {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.seat-no {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+
+  text-align: center;
+  vertical-align: middle;
+
+  font-size: 15px;
+  font-weight: 800;
+  color: #111;
+
+  border-radius: 6px;
+
+  background: #fff0d6;
+}
+.popup-wrapper {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+
+  backdrop-filter: blur(1px);
+}
+
+.alert-box {
+  width: 350px;
+  background: #fff;
+  border-radius: 9px;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+
+  pointer-events: auto;
+}
+
+.alert-box h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 23px;
+  color: #111;
+}
+
+.divider {
+  height: 1px;
+  background: #e5e5e5;
+  margin: 10px 0 13px;
+}
+
+.ok-btn {
+  background: #ffc107;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  min-width: 56px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
