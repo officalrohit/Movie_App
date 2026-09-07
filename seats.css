@@ -241,6 +241,8 @@
 .selected-seats {
   display: flex;
   flex-direction: row;
+  width: 300px;
+  flex-wrap: wrap;
   gap: 10px;
 }
 

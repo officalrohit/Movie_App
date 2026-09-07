@@ -33,13 +33,31 @@ tableBody.forEach((e) => {
       seatInfo.innerHTML = "Prime Plus";
     }
 
-    seatsArr.push(seatNum);
-    selectedSeat.innerHTML = "";
-    seatsArr.forEach((e) => {
-      let p = document.createElement("p");
-      p.className = "seat-no";
-      p.innerHTML = e;
-      selectedSeat.appendChild(p);
-    });
+    if (seatsArr.includes(seatNum)) {
+      const index = seatsArr.indexOf(seatNum);
+      if (index !== -1) {
+        seatsArr.splice(index, 1);
+        cell.style = "background-color: #fffff";
+      }
+      selectedSeat.innerHTML = "";
+      seatsArr.forEach((e) => {
+        let p = document.createElement("p");
+        p.className = "seat-no";
+        p.innerHTML = e;
+        selectedSeat.appendChild(p);
+      });
+    } else {
+      seatsArr.push(seatNum);
+      selectedSeat.innerHTML = "";
+      seatsArr.forEach((e) => {
+        let p = document.createElement("p");
+        p.className = "seat-no";
+        p.innerHTML = e;
+        selectedSeat.appendChild(p);
+      });
+      cell.style = "background-color: #ffc107";
+    }
+    if (seatsArr.length == 0) {
+    }
   });
 });
