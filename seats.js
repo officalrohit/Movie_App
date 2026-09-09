@@ -108,13 +108,13 @@ const filterMovie = movieData.filter((movie) => {
 
 filterMovie.map((e) => {
   classicType.innerHTML = `
-  ${e.seat[0].type} (${e.seat[0].price} + GST)
+  <span>${e.seat[0].type}</span>(${e.seat[0].price} + GST)
   `;
   primeType.innerHTML = `
-  ${e.seat[1].type} (${e.seat[1].price} + GST)
+  <span>${e.seat[1].type}</span> (${e.seat[1].price} + GST)
   `;
   primePlusType.innerHTML = `
-  ${e.seat[2].type} (${e.seat[2].price} + GST)
+  <span>${e.seat[2].type}</span> (${e.seat[2].price} + GST)
   `;
 });
 
