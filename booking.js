@@ -70,8 +70,8 @@ tableBody.forEach((e) => {
           p.className = "seat-no";
           p.innerHTML = e;
           selectedSeat.appendChild(p);
-          ticketPricing();
         });
+        ticketPricing();
         cell.style = "background-color: #ffc107";
       }
     }
@@ -80,8 +80,12 @@ tableBody.forEach((e) => {
 
 const movieName = document.querySelector(".movie-name");
 const netPrice = document.querySelector(".net-price span");
-const gstAmt = document.querySelector('.gst-amt')
-const totalPrice = document.querySelector('.total-price')
+const gstAmt = document.querySelector(".gst-amt");
+const totalPrice = document.querySelector(".total-price");
+const subTotal = document.querySelector(".subtotal");
+const convFeeAmt = document.querySelector(".conv-fee-amt");
+const convFeeGst = document.querySelector(".conv-fee-gst-amt");
+const grandTotal = document.querySelector(".grand-total-amt");
 
 function ticketPricing() {
   const findMovie = movieData.filter((movie) => {
@@ -89,30 +93,44 @@ function ticketPricing() {
       .toLowerCase()
       .includes(movieName.innerHTML.toLowerCase());
   });
-  let ruppesSymbol = '&#8377; '
+  let ruppesSymbol = "&#8377; ";
 
   function calculation(rate) {
-     netPrice.innerHTML = ruppesSymbol + rate.toFixed(2)
-    let gst = (rate * 18) / 100
-    gstAmt.innerHTML = ruppesSymbol + gst.toFixed(2)
-    totalPrice.innerHTML = ruppesSymbol + Math.round(rate + gst)
+    netPrice.innerHTML = ruppesSymbol + rate.toFixed(2);
+    let gst = (rate * 18) / 100;
+    gstAmt.innerHTML = ruppesSymbol + gst.toFixed(2);
+    let totalAmount = Math.round(rate + gst);
+    totalPrice.innerHTML = ruppesSymbol + totalAmount;
+
+    let subTotalAmt = totalAmount;
+    subTotal.innerHTML = subTotalAmt;
+
+    let convAmount = ((subTotalAmt * 15) / 100).toFixed(2);
+    convFeeAmt.innerHTML = convAmount;
+
+    let feeGstAmount = ((convAmount * 18) / 100).toFixed(2);
+    convFeeGst.innerHTML = feeGstAmount;
+
+    let grandTotalAmount = subTotalAmt + convAmount + feeGstAmount;
+    grandTotal.innerHTML = grandTotalAmount;
   }
 
   if (currentSeatType == "Classic") {
     let rate = findMovie.map((e) => e.seat[0].price);
     let finalRate = rate[0] * seatsArr.length;
-    calculation(finalRate)
+    calculation(finalRate);
   } else if (currentSeatType == "Prime") {
     let rate = findMovie.map((e) => e.seat[1].price);
     let finalRate = rate[0] * seatsArr.length;
-    calculation(finalRate)
+    calculation(finalRate);
   } else if (currentSeatType == "Prime Plus") {
     let rate = findMovie.map((e) => e.seat[2].price);
     let finalRate = rate[0] * seatsArr.length;
-    calculation(finalRate)
+    calculation(finalRate);
   }
 
-  document.querySelector('.net-price p').innerHTML = `Net Price (${seatsArr.length} x Tickets)`
+  document.querySelector(".net-price p").innerHTML =
+    `Net Price (${seatsArr.length} x Tickets)`;
 }
 
 document

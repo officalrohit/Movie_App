@@ -1,3 +1,8 @@
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 /* =========================
    DAYS SELECT
 ========================= */
@@ -219,61 +224,351 @@
   position: relative;
 }
 
+/* =========================
+   BOOKING SIDEBAR
+========================= */
+
 .booking-sidebar {
-  position: absolute;
-  right: 20px;
+  position: fixed;
   top: 20px;
+  right: 25px;
+
+  width: 400px;
+  max-height: calc(100vh - 40px);
+
+  padding: 18px 25px;
+
+  background: #fff;
+  color: #111;
+
   border: 1px solid #ddd;
+  border-radius: 8px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+  overflow-y: auto;
 }
+
+
+/* =========================
+   BOOKING SUMMARY
+========================= */
 
 .booking-sidebar h3 {
-  margin: 0 0 10px 0;
+  margin: 0 0 22px;
+
+  font-size: 22px;
+  font-weight: 700;
 }
 
-.booking-sidebar hr {
-  width: 90%;
+
+/* =========================
+   MOVIE DETAILS
+========================= */
+
+.sidebar {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 15px;
+  align-items: start;
 }
-.tickets,
+
+.sidebar img {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  width: 115px;
+  height: 165px;
+  object-fit: cover;
+}
+
+.sidebar .movie-name {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+}
+
+.sidebar .date {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 10px;
+}
+
+.sidebar p {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 5px 0 0;
+}
+
+
+/* =========================
+   HR
+========================= */
+
+.booking-sidebar hr {
+  width: 100%;
+
+  margin: 0;
+
+  border: none;
+  border-top: 1px solid #aaa;
+}
+
+
+/* =========================
+   SEAT INFO
+========================= */
+
 .seat-info {
-  margin-left: 20px;
+  margin: 0;
+  padding: 5px 0 0px;
+}
+
+.seat-info > span,
+.tickets > span,
+.payment-detail > span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 15px;
+  color: #222;
+}
+
+.seat-info .type {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .selected-seats {
   display: flex;
   flex-direction: row;
-  width: 300px;
+
   flex-wrap: wrap;
+
+  width: 100%;
+
   gap: 10px;
+
+  margin: 0;
 }
 
+
+/* =========================
+   SELECTED SEAT
+========================= */
+
 .seat-no {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
+
+  padding: 2px 3px;
   display: flex;
-  flex-direction: row;
   justify-content: center;
   align-items: center;
-  padding: 0;
-
-  text-align: center;
-  vertical-align: middle;
 
   font-size: 15px;
   font-weight: 800;
+
   color: #111;
 
-  border-radius: 6px;
-
   background: #fff0d6;
+
+  border-radius: 6px;
 }
 
-.gst,.total,
-.net-price {
+
+/* =========================
+   TICKETS
+========================= */
+
+.tickets {
+  margin: 0;
+
+  padding: 17px 0 22px;
+}
+
+.net-price,
+.gst,
+.total {
   display: flex;
+
   width: 100%;
-  flex-direction: row;
+
   align-items: center;
   justify-content: space-between;
+
+  margin-top: 14px;
+}
+
+.net-price p,
+.gst p,
+.total p {
+  margin: 0;
+
+  font-size: 14px;
+  color: #333;
+}
+
+.net-price span,
+.gst span,
+.total span {
+  font-size: 14px;
+  color: #222;
+}
+
+
+/* =========================
+   PAYMENT DETAILS
+========================= */
+
+.payment-detail {
+  padding: 17px 0 20px;
+}
+
+.sub-total-text,
+.taxes-fees,
+.conv-fee-gst {
+  display: flex;
+
+  width: 100%;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 13px;
+}
+
+.sub-total-text p,
+.taxes-fees p,
+.conv-fee-gst p {
+  margin: 0;
+
+  font-size: 13px;
+  color: #555;
+}
+
+.sub-total-text span,
+.taxes-fees span,
+.conv-fee-gst span {
+  font-size: 14px;
+  color: #222;
+}
+
+
+/* =========================
+   GRAND TOTAL
+========================= */
+
+.grand-total {
+  padding: 15px 0 5px;
+
+  border-top: 1px solid #ddd;
+}
+
+.grand-total .sub-total-text {
+  margin: 0;
+}
+
+.grand-total p {
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+.grand-total span {
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #111;
+}
+
+
+/* =========================
+   SIDEBAR SCROLLBAR
+========================= */
+
+.booking-sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.booking-sidebar::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1200px) {
+  .booking-sidebar {
+    width: 350px;
+    right: 15px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 900px) {
+  .booking-sidebar {
+    position: relative;
+
+    top: auto;
+    right: auto;
+
+    width: 90%;
+    max-width: 500px;
+
+    max-height: none;
+
+    margin: 30px auto;
+  }
+}
+
+@media (max-width: 500px) {
+  .booking-sidebar {
+    width: 94%;
+
+    padding: 16px;
+  }
+
+  .sidebar {
+    grid-template-columns: 85px 1fr;
+
+    column-gap: 15px;
+  }
+
+  .sidebar img {
+    width: 85px;
+    height: 120px;
+  }
+
+  .sidebar h4 {
+    font-size: 15px;
+  }
+
+  .seat-no {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.proceed-btn {
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #ffc107;
+  border: none;
+  width: 100%;
+  padding: 11px 0px;
+  border-radius: 10px;
 }
 
 .popup-wrapper {
