@@ -1,3 +1,4 @@
+import { movieData } from "./data.js";
 let tableBody = document.querySelectorAll(".seats tbody");
 const seatInfo = document.querySelector(".seat-info p");
 const selectedSeat = document.querySelector(".selected-seats");
@@ -49,8 +50,11 @@ tableBody.forEach((e) => {
           p.innerHTML = e;
           selectedSeat.appendChild(p);
         });
+        ticketPricing();
         if (seatsArr.length === 0) {
           selectedSeatType = null;
+          document.querySelector(".seat-info .type").innerHTML = "";
+          document.querySelector(".net-price span").innerHTML = "";
         }
       } else {
         if (selectedSeatType !== null && currentSeatType !== selectedSeatType) {
@@ -66,12 +70,50 @@ tableBody.forEach((e) => {
           p.className = "seat-no";
           p.innerHTML = e;
           selectedSeat.appendChild(p);
+          ticketPricing();
         });
         cell.style = "background-color: #ffc107";
       }
     }
   });
 });
+
+const movieName = document.querySelector(".movie-name");
+const netPrice = document.querySelector(".net-price span");
+const gstAmt = document.querySelector('.gst-amt')
+const totalPrice = document.querySelector('.total-price')
+
+function ticketPricing() {
+  const findMovie = movieData.filter((movie) => {
+    return movie.title
+      .toLowerCase()
+      .includes(movieName.innerHTML.toLowerCase());
+  });
+  let ruppesSymbol = '&#8377; '
+
+  function calculation(rate) {
+     netPrice.innerHTML = ruppesSymbol + rate.toFixed(2)
+    let gst = (rate * 18) / 100
+    gstAmt.innerHTML = ruppesSymbol + gst.toFixed(2)
+    totalPrice.innerHTML = ruppesSymbol + Math.round(rate + gst)
+  }
+
+  if (currentSeatType == "Classic") {
+    let rate = findMovie.map((e) => e.seat[0].price);
+    let finalRate = rate[0] * seatsArr.length;
+    calculation(finalRate)
+  } else if (currentSeatType == "Prime") {
+    let rate = findMovie.map((e) => e.seat[1].price);
+    let finalRate = rate[0] * seatsArr.length;
+    calculation(finalRate)
+  } else if (currentSeatType == "Prime Plus") {
+    let rate = findMovie.map((e) => e.seat[2].price);
+    let finalRate = rate[0] * seatsArr.length;
+    calculation(finalRate)
+  }
+
+  document.querySelector('.net-price p').innerHTML = `Net Price (${seatsArr.length} x Tickets)`
+}
 
 document
   .querySelector(".popup-wrapper .ok-btn")

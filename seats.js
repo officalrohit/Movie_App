@@ -1,12 +1,13 @@
 import { movieData } from "./data.js";
 const days = document.querySelector("#select-day");
+const selectedDate = document.querySelector('#select-day');
 
 let dates = [];
 
 function addDate() {
   for (let i = 0; i < 3; i++) {
     let date = new Date();
-    date.setDate(date.getDate() - i);
+    date.setDate(date.getDate() + i);
 
     const dateOnly = date.toISOString().split("T")[0];
     dates.push(dateOnly);
@@ -96,7 +97,10 @@ if (storedCard) {
     cardObj.title);
   const lanTag = (document.querySelector(".sidebar p").textContent =
     cardObj.language);
-}
+
+     localStorage.setItem('selectedDate', selectedDate.value)
+    document.querySelector('.date').innerHTML = selectedDate.value
+  }
 
 const classicType = document.querySelector(".classic-row .seat-type");
 const primeType = document.querySelector(".prime-row .seat-type");
@@ -117,5 +121,10 @@ filterMovie.map((e) => {
   <span>${e.seat[2].type}</span> (${e.seat[2].price} + GST)
   `;
 });
+
+selectedDate.addEventListener('change', function () {
+  document.querySelector('.date').innerHTML = selectedDate.value
+  localStorage.setItem('selectedDate', selectedDate.value)
+})
 
 export { filterMovie };
