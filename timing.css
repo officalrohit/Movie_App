@@ -1,0 +1,90 @@
+.days {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+}
+
+.days::-webkit-scrollbar {
+    display: none;
+}
+
+.day-item {
+    flex: 0 0 124px;
+    height: 92px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: #fff;
+
+    cursor: pointer;
+    position: relative;
+
+    font-family: Arial, sans-serif;
+    color: #111;
+}
+
+.day-item .month {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.day-item .date {
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 5px;
+}
+
+.day-item .label {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Selected date */
+.day-item.active {
+    background: #fff1d8;
+}
+
+.day-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #ffb000;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .day-item {
+        flex: 0 0 105px;
+        height: 82px;
+    }
+
+    .day-item .month {
+        font-size: 13px;
+    }
+
+    .day-item .date {
+        font-size: 20px;
+    }
+
+    .day-item .label {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 400px) {
+    .day-item {
+        flex: 0 0 90px;
+    }
+}

@@ -201,4 +201,187 @@ const movieData = [
   },
 ];
 
+const theaterData = [
+  // ==================== LUDHIANA ====================
+  {
+    city: "Ludhiana",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR Pavilion Mall",
+        address: "3rd Floor, Pavilion Mall, Near Fountain Chowk, Ludhiana, Punjab 141001"
+      },
+      {
+        name: "PVR Silver Arc",
+        address: "Silver Arc Mall, 622, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001"
+      },
+      {
+        name: "PVR Avon",
+        address: "Avon City Mall, 755, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001"
+      },
+    ]
+  },
+
+  // ==================== AMRITSAR ====================
+  {
+    city: "Amritsar",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "Cinepolis Nexus Amritsar",
+        address: "Alpha One, Level 2, G.T. Road, Maqbool Pura, Amritsar, Punjab 143006"
+      },
+      {
+        name: "INOX VR Ambarsar",
+        address: "5th Floor, VR Mall, Circular Road, Basant Avenue, Amritsar, Punjab 143001"
+      },
+      {
+        name: "PVR SCT",
+        address: "Mahan Singh Gate Road, City Centre, Amritsar, Punjab 143001"
+      },
+    ]
+  },
+
+  // ==================== JALANDHAR ====================
+  {
+    city: "Jalandhar",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR MBD",
+        address: "4th Floor, MBD Neopolis Mall, Jalandhar Cantt-Jandiala Road, Sehdev Market, Jalandhar, Punjab 144001"
+      },
+      {
+        name: "INOX Reliance Mall",
+        address: "3rd Floor, Reliance Mall, Chotti Baradari Part-2, Puda, Jalandhar, Punjab 144001"
+      },
+      {
+        name: "PVR Curo",
+        address: "Curo High Street, 66 Feet Road, Punjabi Bagh Extension, Jalandhar, Punjab 144022"
+      },
+    ]
+  },
+
+  // ==================== MOHALI ====================
+  {
+    city: "Mohali",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR CP67 Mall",
+        address: "CP67 Mall, Sector 67, Sahibzada Ajit Singh Nagar, Punjab"
+      },
+      {
+        name: "PVR Mohali Walk",
+        address: "Sector 62, Mohali, Punjab"
+      },
+      {
+        name: "INOX Dhillon Plaza",
+        address: "Dhillon Plaza, Chhatbir Road, Punjab"
+      }
+    ]
+  },
+
+  // ==================== PATIALA ====================
+  {
+    city: "Patiala",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR VRC",
+        address: "VRC City Multiplex Mall, Patiala, Punjab"
+      },
+      {
+        name: "Miraj Cinemas Spectra Mall",
+        address: "Spectra Mall, Patiala, Punjab"
+      },
+      {
+        name: "Cineplex Patiala",
+        address: "Patiala, Punjab"
+      }
+    ]
+  },
+
+  // ==================== BATHINDA ====================
+  {
+    city: "Bathinda",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "Cinepolis Mittal City",
+        address: "Goniana Road, Bathinda, Punjab"
+      },
+      {
+        name: "Cinepolis Green City Square",
+        address: "3rd Floor, Green City Square, Near AIIMS Hospital, Dabwali Road, Bathinda, Punjab 151001"
+      },
+      {
+        name: "Cinemore Cinemas",
+        address: "3rd Floor, City Center Mall, Opposite Children Park, Civil Lines, Bathinda, Punjab 151001"
+      }
+    ]
+  },
+
+  // ==================== PATHANKOT ====================
+  {
+    city: "Pathankot",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR Novelty Mall",
+        address: "Dalhousie Road, Mamun, Pathankot, Punjab 145001"
+      },
+      {
+        name: "Grand Cinemaz",
+        address: "4th Floor, City Centre Mall, Dalhousie Road, Pathankot, Punjab 145001"
+      },
+      {
+        name: "MSP AB Cinemas",
+        address: "Pathankot, Punjab"
+      }
+    ]
+  },
+
+  // ==================== HOSHIARPUR ====================
+  {
+    city: "Hoshiarpur",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "Miraj Cinemas J's Eminent Mall",
+        address: "JS Eminent Mall, Sutheri Road, Manavta Nagar, Hoshiarpur, Punjab 146001"
+      }
+    ]
+  },
+
+  // ==================== KHANNA ====================
+  {
+    city: "Khanna",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "PVR The Celebration Mall",
+        address: "3rd Floor, The Celebration Bazaar, Dream City Road, DLF Phase 5, Sector 54, Khanna, Punjab 141401"
+      },
+      {
+        name: "Microcineplex Cinemas",
+        address: "Khanna, Punjab"
+      }
+    ]
+  },
+
+  // ==================== BATALA ====================
+  {
+    city: "Batala",
+    state: "Punjab",
+    theaters: [
+      {
+        name: "BH Aurex Cinemas",
+        address: "BH Square, Jalandhar-Amritsar Bypass Road, Batala, Punjab 143505"
+      }
+    ]
+  }
+];
+
 export {movieData};
+export {theaterData};

@@ -1,4 +1,6 @@
 import { movieData } from "./data.js";
+import { theaterData } from "./data.js";
+const cityDiv = document.querySelector('.city select')
 const containerDiv = document.querySelector(".container");
 
 // render movies from data
@@ -16,6 +18,14 @@ function renderMovieData(data) {
     .join("");
   containerDiv.innerHTML = movie;
 }
+
+cityDiv.innerHTML =  theaterData.map(e => `<option value = ${e.city}>${e.city}</option>`,).join('')
+localStorage.setItem('selectedCity', cityDiv.value)
+
+cityDiv.addEventListener('change', function () {
+  localStorage.setItem('selectedCity', cityDiv.value)
+})
+
 
 if (containerDiv) {
   renderMovieData(movieData);
@@ -101,6 +111,6 @@ btn.forEach((e) => {
       language: elements.querySelector("p").textContent,
     };
     localStorage.setItem("card", JSON.stringify(card));
-    window.location.href = "http://127.0.0.1:5500/Movie_App/seats.html";
+    window.location.href = "http://127.0.0.1:5500/Movie_App/timing.html";
   });
 });
