@@ -11,6 +11,8 @@ let selectedSeatType = null;
 let currentSeatType = "";
 tableBody.forEach((e) => {
   e.addEventListener("click", function (event) {
+    document.querySelector('.booking-detail').style = 'display: grid'
+    document.querySelector('.seat-empty-state').style = 'display: none'
     let cell = event.target.closest("td");
     let tr = cell.parentElement;
     let firstEle = tr.firstElementChild;
@@ -55,6 +57,8 @@ tableBody.forEach((e) => {
           selectedSeatType = null;
           document.querySelector(".seat-info .type").innerHTML = "";
           document.querySelector(".net-price span").innerHTML = "";
+          document.querySelector('.booking-detail').style = "display: none"
+          document.querySelector('.seat-empty-state').style = "display: grid"
         }
       } else {
         if (selectedSeatType !== null && currentSeatType !== selectedSeatType) {
@@ -111,8 +115,8 @@ function ticketPricing() {
     let feeGstAmount = ((convAmount * 18) / 100).toFixed(2);
     convFeeGst.innerHTML = feeGstAmount;
 
-    let grandTotalAmount = subTotalAmt + convAmount + feeGstAmount;
-    grandTotal.innerHTML = grandTotalAmount;
+    let grandTotalAmount = subTotalAmt + Number(convAmount) + Number(feeGstAmount)
+    grandTotal.innerHTML = grandTotalAmount.toFixed(2);
   }
 
   if (currentSeatType == "Classic") {
