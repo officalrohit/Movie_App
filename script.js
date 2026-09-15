@@ -11,7 +11,7 @@ function renderMovieData(data) {
     <div class='card'>
      <img src=${item.img} alt="">
      <h4>${item.title}</h4>
-     <p>${item.language}</p>
+     <p>${item.language.eng} ${item.language.hindi} ${item.language.pb}</p>
      <button class='book-btn' id =${item.id}>Book Now</button>
     </div>`,
     )
@@ -78,7 +78,6 @@ if (suggestionDiv) {
     const searchFilterResult = movieData.filter((movie) => {
       return movie.title.toLowerCase().includes(searchBox.value.toLowerCase());
     });
-    console.log(searchFilterResult);
     suggestionDiv.style = "display:none";
 
     searchResult(searchFilterResult);
@@ -92,14 +91,15 @@ function searchResult(data) {
       <div class='card'>
       <img src=${item.img} alt="">
       <h4>${item.title}</h4>
-     <p>${item.language}</p>
+     <p>${item.language.eng} ${item.language.hindi} ${item.language.pb}</p>
+     <button class='book-btn' id =${item.id}>Book Now</button>
      </div>`,
     )
     .join("");
   resultContainer.innerHTML = searchMovie;
 }
 
-let btn = document.querySelectorAll("button");
+let btn = document.querySelectorAll(".book-btn");
 
 btn.forEach((e) => {
   e.addEventListener("click", function () {
