@@ -1,81 +1,606 @@
+/* ========================================
+   ORDER FOOD DRAWER
+======================================== */
+
 .order-food {
-  width: 800px;
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 450px;
+  max-width: 100%;
+  height: 100vh;
+
+  background: #fff;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  /* IMPORTANT */
+  overflow: hidden;
+
+  transform: translateX(-100%);
+
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
+  box-shadow: 8px 0 25px rgba(0, 0, 0, 0.14);
 }
+
+.order-food.active {
+  transform: translateX(0);
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.order-food h2 {
+  margin: 0;
+
+  padding: 22px 24px 5px;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  color: #111;
+}
+
+/* Location */
+.order-food > p {
+  margin: 0;
+
+  padding: 0 24px 15px;
+
+  color: #777;
+
+  font-size: 16px;
+}
+
+/* Location icon */
+.order-food > p i {
+  color: #f0a900;
+
+  font-size: 16px;
+}
+
+/* ========================================
+   VEG / NON-VEG SWITCH AREA
+======================================== */
+
+.switch {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 12px 24px 18px;
+
+  box-sizing: border-box;
+
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Switch labels */
+.switch p {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  color: #555;
+
+  white-space: nowrap;
+}
+
+/* ========================================
+   SWITCH
+======================================== */
+
+.nonVeg-switch,
+.veg-switch {
+  position: relative;
+
+  display: inline-block;
+
+  width: 52px;
+  height: 28px;
+
+  flex-shrink: 0;
+}
+
+/* Hide checkbox */
+.nonVeg-switch input,
+.veg-switch input {
+  position: absolute;
+
+  opacity: 0;
+
+  width: 0;
+  height: 0;
+}
+
+/* Switch track */
+.slider {
+  position: absolute;
+
+  inset: 0;
+
+  cursor: pointer;
+
+  background-color: #d2d2d2;
+
+  border-radius: 30px;
+
+  transition: background-color 0.3s ease;
+}
+
+/* Switch knob */
+.slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 20px;
+  height: 20px;
+
+  left: 4px;
+  top: 4px;
+
+  background-color: #fff;
+
+  border-radius: 50%;
+
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+
+  transition: transform 0.3s ease;
+}
+
+/* Veg active */
+.veg-switch input:checked + .slider {
+  background-color: #4caf50;
+}
+
+/* Non veg active */
+.nonVeg-switch input:checked + .slider {
+  background-color: #f72f2f;
+}
+
+/* Move knob */
+.veg-switch input:checked + .slider::before,
+.nonVeg-switch input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* ========================================
+   FOOD CONTAINER
+======================================== */
 
 .food-container {
-    width: 100%;
-    background: #fff;
-    box-sizing: border-box;
+  width: 100%;
+
+  background: #fff;
+
+  box-sizing: border-box;
+
+  /* Food list scroll hogi */
+  flex: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  min-height: 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
 }
 
-/* Each food item */
+/* ========================================
+   FOOD ITEM
+======================================== */
+
 .food-container > div {
-    width: 100%;
-    min-height: 105px;
+  width: 100%;
 
-    display: flex;
-    align-items: center;
+  min-height: 105px;
 
-    padding: 12px 12px;
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
 
-    border-bottom: 1px solid #e2e2e2;
+  padding: 12px;
 
-    position: relative;
+  box-sizing: border-box;
+
+  border-bottom: 1px solid #e2e2e2;
+
+  position: relative;
 }
 
-/* Food image */
+/* ========================================
+   FOOD IMAGE
+======================================== */
+
 .food-container > div > img {
-    width: 82px;
-    height: 82px;
+  width: 82px;
+  height: 82px;
 
-    object-fit: cover;
+  object-fit: cover;
 
-    border: 1px solid #e0e0e0;
-    border-radius: 12px;
+  flex-shrink: 0;
 
-    flex-shrink: 0;
+  border: 1px solid #e0e0e0;
+
+  border-radius: 12px;
+
+  display: block;
 }
 
-/* Food name + price container */
+/* ========================================
+   FOOD DETAILS
+======================================== */
+
 .food-container > div > div {
-    margin-left: 14px;
+  margin-left: 14px;
 
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  min-width: 0;
 
-    justify-content: center;
+  display: flex;
+  flex-direction: column;
 
-    flex: 1;
-    min-width: 0;
+  justify-content: center;
 }
 
 /* Food name */
 .food-container p {
-    margin: 0 0 5px;
+  margin: 0 0 5px;
 
-    color: #111;
+  color: #111;
 
-    font-size: 16px;
-    font-weight: 600;
+  font-size: 16px;
+  font-weight: 600;
 
-    line-height: 1.3;
+  line-height: 1.3;
 }
 
 /* Price */
 .food-container span {
-    color: #111;
+  color: #111;
 
-    font-size: 17px;
-    font-weight: 500;
+  font-size: 17px;
+  font-weight: 500;
 }
 
-/* Add button */
-.food-container button {
-    width: 103px;
-    height: 36px;
 
-    margin-left: 15px;
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.food-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.food-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.food-container::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 700px) {
+  .order-food {
+    width: 100%;
+  }
+
+  .order-food h2 {
+    padding-left: 18px;
+    padding-right: 18px;
+
+    font-size: 22px;
+  }
+
+  .order-food > p {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .switch {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .order-food {
+    width: 100%;
+    max-width: 100%;
+
+    box-shadow: none;
+
+    transition-duration: 0.35s;
+  }
+
+  .food-container > div {
+    min-height: 90px;
+
+    padding: 10px;
+  }
+
+  .food-container > div > img {
+    width: 68px;
+    height: 68px;
+
+    border-radius: 10px;
+  }
+
+  .food-container > div > div {
+    margin-left: 10px;
+  }
+
+  .food-container p {
+    margin-bottom: 4px;
+
+    font-size: 14px;
+  }
+
+  .food-container span {
+    font-size: 15px;
+  }
+
+  .food-container button {
+    width: 78px;
+    height: 34px;
+
+    margin-left: 8px;
+
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+  .order-food h2 {
+    font-size: 20px;
+
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .order-food > p {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .switch {
+    gap: 6px;
+
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .switch p {
+    font-size: 12px;
+  }
+
+  .nonVeg-switch,
+  .veg-switch {
+    width: 46px;
+    height: 25px;
+  }
+
+  .slider::before {
+    width: 19px;
+    height: 19px;
+
+    left: 3px;
+    top: 3px;
+  }
+
+  .veg-switch input:checked + .slider::before,
+  .nonVeg-switch input:checked + .slider::before {
+    transform: translateX(21px);
+  }
+
+  .food-container > div > img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .food-container p {
+    font-size: 13px;
+  }
+
+  .food-container span {
+    font-size: 14px;
+  }
+
+  .food-container button {
+    width: 68px;
+    height: 32px;
+
+    margin-left: 6px;
+
+    font-size: 14px;
+  }
+}
+
+.selected-food {
+  width: 100%;
+  height: 82px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 10px;
+
+  box-sizing: border-box;
+
+  background: #fff;
+
+  border-top: 1px solid #e5e5e5;
+
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+
+  z-index: 10;
+}
+
+.cart-bar {
+  width: 100%;
+  max-width: 375px;
+  height: 54px;
+
+  padding: 0 18px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #f8f8f8;
+  border-radius: 14px;
+
+  font-family: Arial, sans-serif;
+}
+
+/* Left side */
+.cart-left {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* Cart icon */
+.cart-left i {
+  font-size: 24px;
+  color: #111;
+
+  flex-shrink: 0;
+}
+
+/* No items added */
+.cart-text {
+  color: #111;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  text-decoration: underline;
+
+  white-space: nowrap;
+}
+
+/* Price */
+.cart-price {
+  color: #111;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 500px) {
+  .cart-bar {
+    height: 52px;
+    padding: 0 15px;
+    border-radius: 13px;
+  }
+
+  .cart-left {
+    gap: 13px;
+  }
+
+  .cart-left i {
+    font-size: 22px;
+  }
+
+  .cart-text {
+    font-size: 16px;
+  }
+
+  .cart-price {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  .cart-bar {
+    padding: 0 12px;
+  }
+
+  .cart-left {
+    gap: 10px;
+  }
+
+  .cart-text {
+    font-size: 14px;
+  }
+
+  .cart-price {
+    font-size: 15px;
+  }
+}
+
+.continue-btn {
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #ffc107;
+  border: none;
+  width: 150px;
+  padding: 11px 0px;
+  border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    width: 120px;
+}
+
+.cart-item button {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
 
     border: 1px solid #f0ad00;
     border-radius: 9px;
@@ -84,152 +609,17 @@
 
     color: #111;
 
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
 
     cursor: pointer;
-
-    transition: all 0.2s ease;
-
-    flex-shrink: 0;
 }
 
-/* Hover */
-.food-container button:hover {
-    background: #fff2cc;
-}
+.cart-item span {
+    min-width: 15px;
 
-/* Active */
-.food-container button:active {
-    transform: scale(0.97);
-}
+    text-align: center;
 
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 600px) {
-
-    .food-container > div {
-        min-height: 90px;
-        padding: 10px;
-    }
-
-    .food-container > div > img {
-        width: 68px;
-        height: 68px;
-        border-radius: 10px;
-    }
-
-    .food-container > div > div {
-        margin-left: 10px;
-    }
-
-    .food-container p {
-        font-size: 14px;
-        margin-bottom: 4px;
-    }
-
-    .food-container span {
-        font-size: 15px;
-    }
-
-    .food-container button {
-        width: 78px;
-        height: 34px;
-
-        margin-left: 8px;
-
-        font-size: 15px;
-    }
-}
-
-
-/* Small phones */
-@media (max-width: 380px) {
-
-    .food-container > div > img {
-        width: 60px;
-        height: 60px;
-    }
-
-    .food-container p {
-        font-size: 13px;
-    }
-
-    .food-container span {
-        font-size: 14px;
-    }
-
-    .food-container button {
-        width: 68px;
-        height: 32px;
-
-        font-size: 14px;
-    }
-}
-
-/* The container switch box */
-.switch {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    width: 300px;
-    gap: 10px;
-}
-.nonVeg-switch,
-.veg-switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-}
-
-/* Hide the native checkbox icon */
-.nonVeg-switch input,
-.veg-switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-/* The background slider track */
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  border-radius: 34px;
-  transition: 0.4s;
-}
-
-/* The moving inner circular knob */
-.slider::before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  border-radius: 50%;
-  transition: 0.4s;
-}
-
-/* Track background color when active/checked */
-.veg-switch input:checked + .slider {
-  background-color: #4CAF50; /* Green */
-}
-
-.nonVeg-switch input:checked + .slider {
-  background-color: #F72F2F; /* Green */
-}
-
-/* Slide the knob forward when active/checked */
-input:checked + .slider::before {
-  transform: translateX(26px);
+    font-size: 16px;
+    font-weight: 500;
 }

@@ -62,6 +62,7 @@ tableBody.forEach((e) => {
           document.querySelector(".net-price span").innerHTML = "";
           document.querySelector(".booking-detail").style = "display: none";
           document.querySelector(".seat-empty-state").style = "display: grid";
+          document.querySelector(".order-food").classList.remove('active')
         }
       } else {
         if (selectedSeatType !== null && currentSeatType !== selectedSeatType) {
@@ -145,7 +146,11 @@ document.querySelector(".ok-btn").addEventListener("click", function () {
   popup.style = "display: none";
 });
 
-document.querySelector(".proceed-btn").addEventListener("click", function () {
+const proceedBtn = document.querySelector(".proceed-btn");
+const orderFood = document.querySelector(".order-food");
+
+proceedBtn.addEventListener("click", function () {
+  orderFood.classList.add("active");
   vegFoodRender();
   NonVegFoodRender();
 });
@@ -178,6 +183,8 @@ nonVegCheckbox.addEventListener("change", function (event) {
   }
 });
 
+let i = 0;
+
 function vegFoodRender() {
   vegFood.forEach((e) => {
     let div = document.createElement("div");
@@ -187,7 +194,11 @@ function vegFoodRender() {
       <p>${e.name}</p>
       <span>${e.price}</span>
       </div>
-      <button class = 'add-food-btn'>Add</button>
+      <div class="cart-item">
+  <button class="minus" disabled>-</button>
+  <span class="quantity-number">${i}</span>
+  <button class="plus">+</button>
+</div>
       `;
     div.innerHTML = data;
 
@@ -204,7 +215,11 @@ function NonVegFoodRender() {
       <p>${e.name}</p>
       <span>${e.price}</span>
       </div>
-      <button class = 'add-food-btn'>Add</button>
+      <div class="cart-item">
+  <button class="minus" disabled>-</button>
+  <span class="quantity-number">${i}</span>
+  <button class="plus">+</button>
+</div>
       `;
     div.innerHTML = data;
 
