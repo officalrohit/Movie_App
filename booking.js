@@ -1,4 +1,7 @@
-import { movieData } from "./data.js";
+import { movieData, theaterData } from "./data.js";
+import { vegFood } from "./data.js";
+import { nonVegFood } from "./data.js";
+
 let tableBody = document.querySelectorAll(".seats tbody");
 const seatInfo = document.querySelector(".seat-info p");
 const selectedSeat = document.querySelector(".selected-seats");
@@ -11,8 +14,8 @@ let selectedSeatType = null;
 let currentSeatType = "";
 tableBody.forEach((e) => {
   e.addEventListener("click", function (event) {
-    document.querySelector('.booking-detail').style = 'display: grid'
-    document.querySelector('.seat-empty-state').style = 'display: none'
+    document.querySelector(".booking-detail").style = "display: grid";
+    document.querySelector(".seat-empty-state").style = "display: none";
     let cell = event.target.closest("td");
     let tr = cell.parentElement;
     let firstEle = tr.firstElementChild;
@@ -57,8 +60,8 @@ tableBody.forEach((e) => {
           selectedSeatType = null;
           document.querySelector(".seat-info .type").innerHTML = "";
           document.querySelector(".net-price span").innerHTML = "";
-          document.querySelector('.booking-detail').style = "display: none"
-          document.querySelector('.seat-empty-state').style = "display: grid"
+          document.querySelector(".booking-detail").style = "display: none";
+          document.querySelector(".seat-empty-state").style = "display: grid";
         }
       } else {
         if (selectedSeatType !== null && currentSeatType !== selectedSeatType) {
@@ -115,7 +118,8 @@ function ticketPricing() {
     let feeGstAmount = ((convAmount * 18) / 100).toFixed(2);
     convFeeGst.innerHTML = feeGstAmount;
 
-    let grandTotalAmount = subTotalAmt + Number(convAmount) + Number(feeGstAmount)
+    let grandTotalAmount =
+      subTotalAmt + Number(convAmount) + Number(feeGstAmount);
     grandTotal.innerHTML = grandTotalAmount.toFixed(2);
   }
 
@@ -137,8 +141,73 @@ function ticketPricing() {
     `Net Price (${seatsArr.length} x Tickets)`;
 }
 
-document
-  .querySelector(".popup-wrapper .ok-btn")
-  .addEventListener("click", function () {
-    popup.style = "display: none";
+document.querySelector(".ok-btn").addEventListener("click", function () {
+  popup.style = "display: none";
+});
+
+document.querySelector(".proceed-btn").addEventListener("click", function () {
+  vegFoodRender();
+  NonVegFoodRender();
+});
+
+const foodContainer = document.querySelector(".food-container");
+const vegCheckbox = document.querySelector(".veg-switch input");
+const nonVegCheckbox = document.querySelector(".nonVeg-switch input");
+
+vegCheckbox.addEventListener("change", function (event) {
+  if (event.target.checked) {
+    foodContainer.innerHTML = "";
+    vegFoodRender();
+    nonVegCheckbox.checked = false;
+  } else {
+    foodContainer.innerHTML = "";
+    vegFoodRender();
+    NonVegFoodRender();
+  }
+});
+
+nonVegCheckbox.addEventListener("change", function (event) {
+  if (event.target.checked) {
+    vegCheckbox.checked = false;
+    foodContainer.innerHTML = "";
+    NonVegFoodRender();
+  } else {
+    foodContainer.innerHTML = "";
+    vegFoodRender();
+    NonVegFoodRender();
+  }
+});
+
+function vegFoodRender() {
+  vegFood.forEach((e) => {
+    let div = document.createElement("div");
+    let data = `
+      <img src='${e.img}'>
+      <div>
+      <p>${e.name}</p>
+      <span>${e.price}</span>
+      </div>
+      <button class = 'add-food-btn'>Add</button>
+      `;
+    div.innerHTML = data;
+
+    foodContainer.appendChild(div);
   });
+}
+
+function NonVegFoodRender() {
+  nonVegFood.forEach((e) => {
+    let div = document.createElement("div");
+    let data = `
+      <img src='${e.img}'>
+      <div>
+      <p>${e.name}</p>
+      <span>${e.price}</span>
+      </div>
+      <button class = 'add-food-btn'>Add</button>
+      `;
+    div.innerHTML = data;
+
+    foodContainer.appendChild(div);
+  });
+}
