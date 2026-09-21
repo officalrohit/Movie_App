@@ -383,135 +383,154 @@ const theaterData = [
   }
 ];
 
-const vegFood = [
+const foodData = [
   {
     name: 'Regular Combo Salted',
     img: 'img/food-img/Regular-Combo-Salted.jpg',
-    price: 840,  },
+    price: 840,
+  type: 'veg',
+  },
   {
     name: 'Regular Combo Cheese',
     img: 'img/food-img/Regular-Combo-Cheese.jpg',
     price: 710,
+    type: 'veg',
   },
   {
     name: 'Regular Combo Caramel',
     img: 'img/food-img/Regular-Combo-Cheese.jpg',
     price: 710,
+    type: 'veg',
   },
   {
     name: 'Medium Combo Salted',
     img: 'img/food-img/Medium-Combo-Salted.jpg',
     price: 1060,
+    type: 'veg',
   },
   {
     name: 'Medium Combo Cheese',
     img: 'img/food-img/Medium-Combo-Cheese.jpg',
     price: 1140,
+    type: 'veg',
   },
   {
     name: 'Medium Combo Caramel',
     img: 'img/food-img/Medium-Combo-Caramel.jpg',
     price: 1269,
+    type: 'veg',
   },
   {
     name: 'Regular Popcorn Salted',
     img: 'img/food-img/Regular-Popcorn-Salted.jpg',
     price: 599,
+    type: 'veg',
   },
   {
     name: 'Regular Popcorn Cheese',
     img: 'img/food-img/Regular-Popcorn-Cheese.jpg',
     price: 630,
+    type: 'veg',
   },
   {
     name: 'Regular Popcorn Caramel',
     img: 'img/food-img/Regular-Popcorn-Caramel.jpg',
     price: 665,
+    type: 'veg',
   },
   {
     name: 'Pepsi Regular',
     img: 'img/food-img/Pepsi-Regular.jpg',
     price: 300,
+    type: 'veg',
   },
   {
     name: 'Pepsi Medium',
     img: 'img/food-img/Pepsi-Medium.jpg',
     price: 350,
+    type: 'veg',
   },
   {
     name: 'Large Pepsi',
     img: 'img/food-img/Large-Pepsi.jpg',
     price: 479,
+    type: 'veg',
   },
   {
     name: 'Nescafe Cappuccino',
     img: 'img/food-img/Nescafe-Cappuccino.jpg',
     price: 499,
+    type: 'veg',
   },
   {
     name: 'Nescafe Black Coffee',
     img: 'img/food-img/Nescafe-Black-Coffee.jpg',
     price: 329,
+    type: 'veg',
   },
   {
     name: 'Nescafe Cardamom Tea',
     img: 'img/food-img/Nescafe-Cardamom-Tea.jpg',
     price: 450,
+    type: 'veg',
   },
   {
     name: 'Nescafe Latte',
     img: 'img/food-img/Nescafe-Latte.jpg',
     price: 549,
+    type: 'veg',
   },
   {
     name: 'Crispy Panner Burger',
     img: 'img/food-img/Crispy-Panner-Burger.jpg',
     price: 369,
+    type: 'veg',
   },
   {
     name: 'Veggie Mint Chutney Burger',
     img: 'img/food-img/Veggie-Mint-Chutney-Burger.jpg',
     price: 460,
+    type: 'veg',
   },
   {
     name: 'Garden Fresh Veggie Sandwich In Foccacia',
     img: 'img/food-img/Garden-Fresh-Veggie-Sandwich-In-Foccacia.jpg',
     price: 589,
+    type: 'veg',
   },
   {
     name: 'Panner Tikka Sandwich',
     img: 'img/food-img/Panner-Tikka-Sandwich.jpg',
     price: 589,
+    type: 'veg',
   },
-  
-]
-
-
-const nonVegFood = [
   {
     name: 'bq-Grilled-Chicken-Burger',
     img: 'img/food-img/Bbq-Grilled-Chicken-Burger.jpg',
     price: 389,
+    type: 'nonVeg',
   },
   {
     name: 'Chicken Tikka Sandwich',
     img: 'img/food-img/Chicken-Tikka-Sandwich.jpg',
     price: 459,
+    type: 'nonVeg',
   },
   {
     name: 'Spicy Chicken Sandwich in Foccacia',
     img: 'img/food-img/Spicy-Chicken-Sandwich-in-Foccacia.jpg',
     price: 530,
+    type: 'nonVeg',
   },
   {
     name: 'Spicy Grilled Chicken Burger',
     img: 'img/food-img/Spicy-Grilled-Chicken-Burger.jpg',
     price: 399,
+    type: 'nonVeg',
   },
-  
 ]
+  
 
 export {movieData};
 export {theaterData};
-export {vegFood};
-export {nonVegFood};
+export {foodData};

@@ -1,6 +1,4 @@
-import { movieData, theaterData } from "./data.js";
-import { vegFood } from "./data.js";
-import { nonVegFood } from "./data.js";
+import { foodData, movieData, theaterData } from "./data.js";
 
 let tableBody = document.querySelectorAll(".seats tbody");
 const seatInfo = document.querySelector(".seat-info p");
@@ -62,7 +60,7 @@ tableBody.forEach((e) => {
           document.querySelector(".net-price span").innerHTML = "";
           document.querySelector(".booking-detail").style = "display: none";
           document.querySelector(".seat-empty-state").style = "display: grid";
-          document.querySelector(".order-food").classList.remove('active')
+          document.querySelector(".order-food").classList.remove("active");
         }
       } else {
         if (selectedSeatType !== null && currentSeatType !== selectedSeatType) {
@@ -151,78 +149,91 @@ const orderFood = document.querySelector(".order-food");
 
 proceedBtn.addEventListener("click", function () {
   orderFood.classList.add("active");
-  vegFoodRender();
-  NonVegFoodRender();
+  foodRender();
 });
 
 const foodContainer = document.querySelector(".food-container");
 const vegCheckbox = document.querySelector(".veg-switch input");
 const nonVegCheckbox = document.querySelector(".nonVeg-switch input");
 
-vegCheckbox.addEventListener("change", function (event) {
-  if (event.target.checked) {
-    foodContainer.innerHTML = "";
-    vegFoodRender();
-    nonVegCheckbox.checked = false;
-  } else {
-    foodContainer.innerHTML = "";
-    vegFoodRender();
-    NonVegFoodRender();
-  }
-});
-
-nonVegCheckbox.addEventListener("change", function (event) {
-  if (event.target.checked) {
-    vegCheckbox.checked = false;
-    foodContainer.innerHTML = "";
-    NonVegFoodRender();
-  } else {
-    foodContainer.innerHTML = "";
-    vegFoodRender();
-    NonVegFoodRender();
-  }
-});
-
-let i = 0;
-
-function vegFoodRender() {
-  vegFood.forEach((e) => {
-    let div = document.createElement("div");
-    let data = `
-      <img src='${e.img}'>
-      <div>
-      <p>${e.name}</p>
-      <span>${e.price}</span>
-      </div>
-      <div class="cart-item">
-  <button class="minus" disabled>-</button>
-  <span class="quantity-number">${i}</span>
-  <button class="plus">+</button>
-</div>
-      `;
-    div.innerHTML = data;
-
-    foodContainer.appendChild(div);
+function foodRender() {
+  vegCheckbox.addEventListener("change", function (event) {
+    if (event.target.checked) {
+      nonVegCheckbox.checked = false;
+      let vegItems = foodContainer
+        .querySelectorAll(".veg")
+        .forEach((e) => (e.style = "display: visible"));
+      let nonVegItems = foodContainer
+        .querySelectorAll(".nonVeg")
+        .forEach((e) => (e.style = "display: none"));
+    } else {
+      foodContainer
+        .querySelectorAll(".nonVeg")
+        .forEach((e) => (e.style = "display: visible"));
+    }
   });
-}
 
-function NonVegFoodRender() {
-  nonVegFood.forEach((e) => {
-    let div = document.createElement("div");
-    let data = `
+  nonVegCheckbox.addEventListener("change", function (event) {
+    if (event.target.checked) {
+      vegCheckbox.checked = false;
+      let nonVegItems = foodContainer
+        .querySelectorAll(".nonVeg")
+        .forEach((e) => (e.style = "display: visible"));
+      let vegItems = foodContainer
+        .querySelectorAll(".veg")
+        .forEach((e) => (e.style = "display: none"));
+    } else {
+      foodContainer
+        .querySelectorAll(".veg")
+        .forEach((e) => (e.style = "display: visible"));
+    }
+  });
+
+  let i = 0;
+
+  function foodRender() {
+    foodData.forEach((e) => {
+      let div = document.createElement("div");
+      div.className = `${e.type}`;
+      let data = `
       <img src='${e.img}'>
       <div>
       <p>${e.name}</p>
       <span>${e.price}</span>
       </div>
       <div class="cart-item">
-  <button class="minus" disabled>-</button>
-  <span class="quantity-number">${i}</span>
-  <button class="plus">+</button>
-</div>
+      <button class="minus">-</button>
+      <span class="quantity-number">${i}</span>
+      <button class="plus">+</button>
+      </div>
       `;
-    div.innerHTML = data;
+      div.innerHTML = data;
 
-    foodContainer.appendChild(div);
+      foodContainer.appendChild(div);
+    });
+  }
+
+  foodRender();
+
+  let plusBtn = document.querySelectorAll(".plus");
+
+  plusBtn.forEach((e) => {
+    e.addEventListener("click", function () {
+      let qty = Number(e.previousElementSibling.innerHTML);
+      qty = qty + 1;
+      e.previousElementSibling.innerHTML = qty;
+    });
+  });
+
+  let minusBtn = document.querySelectorAll(".minus");
+
+  minusBtn.forEach((e) => {
+    e.addEventListener("click", function () {
+      let qty = Number(e.nextElementSibling.innerHTML)
+      if (qty !== 0) {
+        qty -= 1;
+        e.nextElementSibling.innerHTML = qty;
+      }
+    });
   });
 }
