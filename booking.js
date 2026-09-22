@@ -217,23 +217,53 @@ function foodRender() {
 
   let plusBtn = document.querySelectorAll(".plus");
 
+  let prices = [];
+  let totalSum = 0;
+
   plusBtn.forEach((e) => {
     e.addEventListener("click", function () {
       let qty = Number(e.previousElementSibling.innerHTML);
       qty = qty + 1;
       e.previousElementSibling.innerHTML = qty;
+      let getPrice = e
+        .closest("div")
+        .previousElementSibling.querySelector("span").innerHTML;
+      prices.push(Number(getPrice));
+
+      total();
     });
   });
+
+  function total() {
+    totalSum = prices.reduce((accumulator, currentValue) => {
+      return accumulator + currentValue;
+    }, 0);
+    document.querySelector(".cart-price").innerHTML = "₹" + totalSum;
+    if (prices.length > 0) {
+      document.querySelector(".cart-text").innerHTML =
+        `${prices.length} Item Added`;
+    } else {
+      document.querySelector(".cart-text").innerHTML = ` No items added `;
+    }
+  }
 
   let minusBtn = document.querySelectorAll(".minus");
 
   minusBtn.forEach((e) => {
     e.addEventListener("click", function () {
-      let qty = Number(e.nextElementSibling.innerHTML)
+      let qty = Number(e.nextElementSibling.innerHTML);
       if (qty !== 0) {
         qty -= 1;
         e.nextElementSibling.innerHTML = qty;
       }
+      let getPrice = e
+        .closest("div")
+        .previousElementSibling.querySelector("span").innerHTML;
+      const index = prices.indexOf(Number(getPrice));
+      if (index !== -1) {
+        prices.splice(index, 1);
+      }
+      total();
     });
   });
 }

@@ -3,7 +3,7 @@ const movieData = [
     id: 1,
     img: "img/awarapan-banner.avif",
     title: "Awarapan 2",
-    language: {eng: '', hindi: 'Hindi', pb: ''},
+    language: { eng: "", hindi: "Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -23,7 +23,7 @@ const movieData = [
     id: 2,
     img: "img/spider_man_banner.jpg",
     title: "Spider man brand new day",
-    language: {eng: 'English', hindi: ' Hindi', pb: ''},
+    language: { eng: "English", hindi: " Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -43,7 +43,7 @@ const movieData = [
     id: 3,
     img: "img/batwara_banner.avif",
     title: "Batwara 1947",
-    language: {eng: '', hindi: ' Hindi', pb: ''},
+    language: { eng: "", hindi: " Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -55,7 +55,7 @@ const movieData = [
       },
       {
         type: "Prime Plus",
-        price: 298.60,
+        price: 298.6,
       },
     ],
   },
@@ -63,7 +63,7 @@ const movieData = [
     id: 4,
     img: "img/the_end_of_oak_banner.avif",
     title: "The end of oak street",
-    language: {eng: 'English', hindi: ' Hindi', pb: ''},
+    language: { eng: "English", hindi: " Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -83,7 +83,7 @@ const movieData = [
     id: 5,
     img: "img/insidious_banner.jpg",
     title: "Insidious out of the Further",
-    language: {eng: 'English', hindi: ' Hindi', pb: ''},
+    language: { eng: "English", hindi: " Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -91,7 +91,7 @@ const movieData = [
       },
       {
         type: "Prime",
-        price: 242.10,
+        price: 242.1,
       },
       {
         type: "Prime Plus",
@@ -103,7 +103,7 @@ const movieData = [
     id: 6,
     img: "img/judaa.avif",
     title: "Judaa",
-    language: {eng: '', hindi: '', pb: 'Punjabi'},
+    language: { eng: "", hindi: "", pb: "Punjabi" },
     seat: [
       {
         type: "Classic",
@@ -123,11 +123,11 @@ const movieData = [
     id: 7,
     img: "img/paw_patrol.jpg",
     title: "Paw Patrol The Dino Movie",
-    language: {eng: 'English', hindi: ' Hindi', pb: ''},
+    language: { eng: "English", hindi: " Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
-        price: 170.50,
+        price: 170.5,
       },
       {
         type: "Prime",
@@ -143,11 +143,11 @@ const movieData = [
     id: 8,
     img: "img/yaar_jigree.avif",
     title: "Yaar Jigree Kasooti Degree",
-    language: {eng: '', hindi: '', pb: ' Punjabi'},
+    language: { eng: "", hindi: "", pb: " Punjabi" },
     seat: [
       {
         type: "Classic",
-        price: 245.60,
+        price: 245.6,
       },
       {
         type: "Prime",
@@ -163,7 +163,7 @@ const movieData = [
     id: 9,
     img: "img/toxic.jpg",
     title: "Toxic A Fairy Tale For Grown ups",
-    language: {eng: '', hindi: 'Hindi', pb: ''},
+    language: { eng: "", hindi: "Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -183,7 +183,7 @@ const movieData = [
     id: 10,
     img: "img/7_dogs.avif",
     title: "7 Dogs",
-    language: {eng: '', hindi: 'Hindi', pb: ''},
+    language: { eng: "", hindi: "Hindi", pb: "" },
     seat: [
       {
         type: "Classic",
@@ -209,17 +209,20 @@ const theaterData = [
     theaters: [
       {
         name: "PVR Pavilion Mall",
-        address: "3rd Floor, Pavilion Mall, Near Fountain Chowk, Ludhiana, Punjab 141001"
+        address:
+          "3rd Floor, Pavilion Mall, Near Fountain Chowk, Ludhiana, Punjab 141001",
       },
       {
         name: "PVR Silver Arc",
-        address: "Silver Arc Mall, 622, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001"
+        address:
+          "Silver Arc Mall, 622, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001",
       },
       {
         name: "PVR Avon",
-        address: "Avon City Mall, 755, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001"
+        address:
+          "Avon City Mall, 755, Ferozepur Road, Gurdev Nagar, Ludhiana, Punjab 141001",
       },
-    ]
+    ],
   },
 
   // ==================== AMRITSAR ====================
@@ -229,17 +232,19 @@ const theaterData = [
     theaters: [
       {
         name: "Cinepolis Nexus Amritsar",
-        address: "Alpha One, Level 2, G.T. Road, Maqbool Pura, Amritsar, Punjab 143006"
+        address:
+          "Alpha One, Level 2, G.T. Road, Maqbool Pura, Amritsar, Punjab 143006",
       },
       {
         name: "INOX VR Ambarsar",
-        address: "5th Floor, VR Mall, Circular Road, Basant Avenue, Amritsar, Punjab 143001"
+        address:
+          "5th Floor, VR Mall, Circular Road, Basant Avenue, Amritsar, Punjab 143001",
       },
       {
         name: "PVR SCT",
-        address: "Mahan Singh Gate Road, City Centre, Amritsar, Punjab 143001"
+        address: "Mahan Singh Gate Road, City Centre, Amritsar, Punjab 143001",
       },
-    ]
+    ],
   },
 
   // ==================== JALANDHAR ====================
@@ -249,17 +254,20 @@ const theaterData = [
     theaters: [
       {
         name: "PVR MBD",
-        address: "4th Floor, MBD Neopolis Mall, Jalandhar Cantt-Jandiala Road, Sehdev Market, Jalandhar, Punjab 144001"
+        address:
+          "4th Floor, MBD Neopolis Mall, Jalandhar Cantt-Jandiala Road, Sehdev Market, Jalandhar, Punjab 144001",
       },
       {
         name: "INOX Reliance Mall",
-        address: "3rd Floor, Reliance Mall, Chotti Baradari Part-2, Puda, Jalandhar, Punjab 144001"
+        address:
+          "3rd Floor, Reliance Mall, Chotti Baradari Part-2, Puda, Jalandhar, Punjab 144001",
       },
       {
         name: "PVR Curo",
-        address: "Curo High Street, 66 Feet Road, Punjabi Bagh Extension, Jalandhar, Punjab 144022"
+        address:
+          "Curo High Street, 66 Feet Road, Punjabi Bagh Extension, Jalandhar, Punjab 144022",
       },
-    ]
+    ],
   },
 
   // ==================== MOHALI ====================
@@ -269,17 +277,17 @@ const theaterData = [
     theaters: [
       {
         name: "PVR CP67 Mall",
-        address: "CP67 Mall, Sector 67, Sahibzada Ajit Singh Nagar, Punjab"
+        address: "CP67 Mall, Sector 67, Sahibzada Ajit Singh Nagar, Punjab",
       },
       {
         name: "PVR Mohali Walk",
-        address: "Sector 62, Mohali, Punjab"
+        address: "Sector 62, Mohali, Punjab",
       },
       {
         name: "INOX Dhillon Plaza",
-        address: "Dhillon Plaza, Chhatbir Road, Punjab"
-      }
-    ]
+        address: "Dhillon Plaza, Chhatbir Road, Punjab",
+      },
+    ],
   },
 
   // ==================== PATIALA ====================
@@ -289,17 +297,17 @@ const theaterData = [
     theaters: [
       {
         name: "PVR VRC",
-        address: "VRC City Multiplex Mall, Patiala, Punjab"
+        address: "VRC City Multiplex Mall, Patiala, Punjab",
       },
       {
         name: "Miraj Cinemas Spectra Mall",
-        address: "Spectra Mall, Patiala, Punjab"
+        address: "Spectra Mall, Patiala, Punjab",
       },
       {
         name: "Cineplex Patiala",
-        address: "Patiala, Punjab"
-      }
-    ]
+        address: "Patiala, Punjab",
+      },
+    ],
   },
 
   // ==================== BATHINDA ====================
@@ -309,17 +317,19 @@ const theaterData = [
     theaters: [
       {
         name: "Cinepolis Mittal City",
-        address: "Goniana Road, Bathinda, Punjab"
+        address: "Goniana Road, Bathinda, Punjab",
       },
       {
         name: "Cinepolis Green City Square",
-        address: "3rd Floor, Green City Square, Near AIIMS Hospital, Dabwali Road, Bathinda, Punjab 151001"
+        address:
+          "3rd Floor, Green City Square, Near AIIMS Hospital, Dabwali Road, Bathinda, Punjab 151001",
       },
       {
         name: "Cinemore Cinemas",
-        address: "3rd Floor, City Center Mall, Opposite Children Park, Civil Lines, Bathinda, Punjab 151001"
-      }
-    ]
+        address:
+          "3rd Floor, City Center Mall, Opposite Children Park, Civil Lines, Bathinda, Punjab 151001",
+      },
+    ],
   },
 
   // ==================== PATHANKOT ====================
@@ -329,17 +339,18 @@ const theaterData = [
     theaters: [
       {
         name: "PVR Novelty Mall",
-        address: "Dalhousie Road, Mamun, Pathankot, Punjab 145001"
+        address: "Dalhousie Road, Mamun, Pathankot, Punjab 145001",
       },
       {
         name: "Grand Cinemaz",
-        address: "4th Floor, City Centre Mall, Dalhousie Road, Pathankot, Punjab 145001"
+        address:
+          "4th Floor, City Centre Mall, Dalhousie Road, Pathankot, Punjab 145001",
       },
       {
         name: "MSP AB Cinemas",
-        address: "Pathankot, Punjab"
-      }
-    ]
+        address: "Pathankot, Punjab",
+      },
+    ],
   },
 
   // ==================== HOSHIARPUR ====================
@@ -349,9 +360,10 @@ const theaterData = [
     theaters: [
       {
         name: "Miraj Cinemas J's Eminent Mall",
-        address: "JS Eminent Mall, Sutheri Road, Manavta Nagar, Hoshiarpur, Punjab 146001"
-      }
-    ]
+        address:
+          "JS Eminent Mall, Sutheri Road, Manavta Nagar, Hoshiarpur, Punjab 146001",
+      },
+    ],
   },
 
   // ==================== KHANNA ====================
@@ -361,13 +373,14 @@ const theaterData = [
     theaters: [
       {
         name: "PVR The Celebration Mall",
-        address: "3rd Floor, The Celebration Bazaar, Dream City Road, DLF Phase 5, Sector 54, Khanna, Punjab 141401"
+        address:
+          "3rd Floor, The Celebration Bazaar, Dream City Road, DLF Phase 5, Sector 54, Khanna, Punjab 141401",
       },
       {
         name: "Microcineplex Cinemas",
-        address: "Khanna, Punjab"
-      }
-    ]
+        address: "Khanna, Punjab",
+      },
+    ],
   },
 
   // ==================== BATALA ====================
@@ -377,160 +390,160 @@ const theaterData = [
     theaters: [
       {
         name: "BH Aurex Cinemas",
-        address: "BH Square, Jalandhar-Amritsar Bypass Road, Batala, Punjab 143505"
-      }
-    ]
-  }
+        address:
+          "BH Square, Jalandhar-Amritsar Bypass Road, Batala, Punjab 143505",
+      },
+    ],
+  },
 ];
 
 const foodData = [
   {
-    name: 'Regular Combo Salted',
-    img: 'img/food-img/Regular-Combo-Salted.jpg',
+    name: "Regular Combo Salted",
+    img: "img/food-img/Regular-Combo-Salted.jpg",
     price: 840,
-  type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Regular Combo Cheese',
-    img: 'img/food-img/Regular-Combo-Cheese.jpg',
+    name: "Regular Combo Cheese",
+    img: "img/food-img/Regular-Combo-Cheese.jpg",
     price: 710,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Regular Combo Caramel',
-    img: 'img/food-img/Regular-Combo-Cheese.jpg',
+    name: "Regular Combo Caramel",
+    img: "img/food-img/Regular-Combo-Cheese.jpg",
     price: 710,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Medium Combo Salted',
-    img: 'img/food-img/Medium-Combo-Salted.jpg',
+    name: "Medium Combo Salted",
+    img: "img/food-img/Medium-Combo-Salted.jpg",
     price: 1060,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Medium Combo Cheese',
-    img: 'img/food-img/Medium-Combo-Cheese.jpg',
+    name: "Medium Combo Cheese",
+    img: "img/food-img/Medium-Combo-Cheese.jpg",
     price: 1140,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Medium Combo Caramel',
-    img: 'img/food-img/Medium-Combo-Caramel.jpg',
+    name: "Medium Combo Caramel",
+    img: "img/food-img/Medium-Combo-Caramel.jpg",
     price: 1269,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Regular Popcorn Salted',
-    img: 'img/food-img/Regular-Popcorn-Salted.jpg',
+    name: "Regular Popcorn Salted",
+    img: "img/food-img/Regular-Popcorn-Salted.jpg",
     price: 599,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Regular Popcorn Cheese',
-    img: 'img/food-img/Regular-Popcorn-Cheese.jpg',
+    name: "Regular Popcorn Cheese",
+    img: "img/food-img/Regular-Popcorn-Cheese.jpg",
     price: 630,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Regular Popcorn Caramel',
-    img: 'img/food-img/Regular-Popcorn-Caramel.jpg',
+    name: "Regular Popcorn Caramel",
+    img: "img/food-img/Regular-Popcorn-Caramel.jpg",
     price: 665,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Pepsi Regular',
-    img: 'img/food-img/Pepsi-Regular.jpg',
+    name: "Pepsi Regular",
+    img: "img/food-img/Pepsi-Regular.jpg",
     price: 300,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Pepsi Medium',
-    img: 'img/food-img/Pepsi-Medium.jpg',
+    name: "Pepsi Medium",
+    img: "img/food-img/Pepsi-Medium.jpg",
     price: 350,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Large Pepsi',
-    img: 'img/food-img/Large-Pepsi.jpg',
+    name: "Large Pepsi",
+    img: "img/food-img/Large-Pepsi.jpg",
     price: 479,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Nescafe Cappuccino',
-    img: 'img/food-img/Nescafe-Cappuccino.jpg',
+    name: "Nescafe Cappuccino",
+    img: "img/food-img/Nescafe-Cappuccino.jpg",
     price: 499,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Nescafe Black Coffee',
-    img: 'img/food-img/Nescafe-Black-Coffee.jpg',
+    name: "Nescafe Black Coffee",
+    img: "img/food-img/Nescafe-Black-Coffee.jpg",
     price: 329,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Nescafe Cardamom Tea',
-    img: 'img/food-img/Nescafe-Cardamom-Tea.jpg',
+    name: "Nescafe Cardamom Tea",
+    img: "img/food-img/Nescafe-Cardamom-Tea.jpg",
     price: 450,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Nescafe Latte',
-    img: 'img/food-img/Nescafe-Latte.jpg',
+    name: "Nescafe Latte",
+    img: "img/food-img/Nescafe-Latte.jpg",
     price: 549,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Crispy Panner Burger',
-    img: 'img/food-img/Crispy-Panner-Burger.jpg',
+    name: "Crispy Panner Burger",
+    img: "img/food-img/Crispy-Panner-Burger.jpg",
     price: 369,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Veggie Mint Chutney Burger',
-    img: 'img/food-img/Veggie-Mint-Chutney-Burger.jpg',
+    name: "Veggie Mint Chutney Burger",
+    img: "img/food-img/Veggie-Mint-Chutney-Burger.jpg",
     price: 460,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Garden Fresh Veggie Sandwich In Foccacia',
-    img: 'img/food-img/Garden-Fresh-Veggie-Sandwich-In-Foccacia.jpg',
+    name: "Garden Fresh Veggie Sandwich In Foccacia",
+    img: "img/food-img/Garden-Fresh-Veggie-Sandwich-In-Foccacia.jpg",
     price: 589,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'Panner Tikka Sandwich',
-    img: 'img/food-img/Panner-Tikka-Sandwich.jpg',
+    name: "Panner Tikka Sandwich",
+    img: "img/food-img/Panner-Tikka-Sandwich.jpg",
     price: 589,
-    type: 'veg',
+    type: "veg",
   },
   {
-    name: 'bq-Grilled-Chicken-Burger',
-    img: 'img/food-img/Bbq-Grilled-Chicken-Burger.jpg',
+    name: "bq-Grilled-Chicken-Burger",
+    img: "img/food-img/Bbq-Grilled-Chicken-Burger.jpg",
     price: 389,
-    type: 'nonVeg',
+    type: "nonVeg",
   },
   {
-    name: 'Chicken Tikka Sandwich',
-    img: 'img/food-img/Chicken-Tikka-Sandwich.jpg',
+    name: "Chicken Tikka Sandwich",
+    img: "img/food-img/Chicken-Tikka-Sandwich.jpg",
     price: 459,
-    type: 'nonVeg',
+    type: "nonVeg",
   },
   {
-    name: 'Spicy Chicken Sandwich in Foccacia',
-    img: 'img/food-img/Spicy-Chicken-Sandwich-in-Foccacia.jpg',
+    name: "Spicy Chicken Sandwich in Foccacia",
+    img: "img/food-img/Spicy-Chicken-Sandwich-in-Foccacia.jpg",
     price: 530,
-    type: 'nonVeg',
+    type: "nonVeg",
   },
   {
-    name: 'Spicy Grilled Chicken Burger',
-    img: 'img/food-img/Spicy-Grilled-Chicken-Burger.jpg',
+    name: "Spicy Grilled Chicken Burger",
+    img: "img/food-img/Spicy-Grilled-Chicken-Burger.jpg",
     price: 399,
-    type: 'nonVeg',
+    type: "nonVeg",
   },
-]
-  
+];
 
-export {movieData};
-export {theaterData};
-export {foodData};
+export { movieData };
+export { theaterData };
+export { foodData };
