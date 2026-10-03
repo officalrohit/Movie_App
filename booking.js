@@ -99,14 +99,14 @@ function ticketPricing() {
       .toLowerCase()
       .includes(movieName.innerHTML.toLowerCase());
   });
-  let ruppesSymbol = "&#8377; ";
+  let rupeeSymbol = "&#8377; ";
 
   function calculation(rate) {
-    netPrice.innerHTML = ruppesSymbol + rate.toFixed(2);
+    netPrice.innerHTML = rupeeSymbol + rate.toFixed(2);
     let gst = (rate * 18) / 100;
-    gstAmt.innerHTML = ruppesSymbol + gst.toFixed(2);
+    gstAmt.innerHTML = rupeeSymbol + gst.toFixed(2);
     let totalAmount = Math.round(rate + gst);
-    totalPrice.innerHTML = ruppesSymbol + totalAmount;
+    totalPrice.innerHTML = rupeeSymbol + totalAmount;
 
     let subTotalAmt = totalAmount;
     subTotal.innerHTML = subTotalAmt;
@@ -222,6 +222,7 @@ function foodRender() {
 
   plusBtn.forEach((e) => {
     e.addEventListener("click", function () {
+      const foodName = e.closest('div').previousElementSibling.querySelector('p').innerHTML
       let qty = Number(e.previousElementSibling.innerHTML);
       qty = qty + 1;
       e.previousElementSibling.innerHTML = qty;
@@ -231,6 +232,9 @@ function foodRender() {
       prices.push(Number(getPrice));
 
       total();
+      
+      let foodId  = foodData.find(e=> e.name == foodName)?.id
+      addSelectedFood(foodId, foodName, qty, Number(getPrice))
     });
   });
 
@@ -264,6 +268,37 @@ function foodRender() {
         prices.splice(index, 1);
       }
       total();
+      removeSelectedFood()
     });
   });
 }
+
+let foodArr = []
+
+function addSelectedFood(id, name, qty, price) {
+  
+  const hasOwn = foodArr.some(e => e.id === id)
+  if (hasOwn) {
+    const find = foodArr.find(e => e.id === id)
+    find.qty = qty
+    find.price = qty * price
+  }else {
+    foodArr.push({id: id, name: name, qty: qty, price: price})
+  }
+
+  let selectedFood = document.querySelector('.food-items')
+  document.querySelector('.selected-food-items h4').style = 'display: block'
+
+  selectedFood.innerHTML = ""
+  foodArr.map(e => {
+   selectedFood.innerHTML  += `
+   <div>
+   <p>${e.name}( x ${e.qty})</p>
+   <span>${e.price}</span>
+   </div>
+    `
+  })
+  
+  console.log(foodArr);
+}
+

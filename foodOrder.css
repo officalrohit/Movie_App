@@ -623,3 +623,21 @@
     font-size: 16px;
     font-weight: 500;
 }
+
+.food-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-food-items h4 {
+  display: none;
+    margin-bottom: 5px;
+    font-size: 15px;
+    color: #222;
+}
+
+.food-items div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
