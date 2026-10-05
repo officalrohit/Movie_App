@@ -77,7 +77,7 @@ if (storedCard) {
     cardObj.language);
 
   
-    document.querySelector('.date').innerHTML = localStorage.getItem('selectedDate')
+    document.querySelector('.date').innerHTML = localStorage.getItem('selectedDate') +" " + new Date().getFullYear()
   }
 
 const classicType = document.querySelector(".classic-row .seat-type");

@@ -111,6 +111,6 @@ btn.forEach((e) => {
       language: elements.querySelector("p").textContent,
     };
     localStorage.setItem("card", JSON.stringify(card));
-    window.location.href = "http://127.0.0.1:5500/Movie_App/timing.html";
+    window.location.href = "/timing.html";
   });
 });

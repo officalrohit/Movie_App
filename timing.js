@@ -37,7 +37,7 @@ timingsDiv.forEach((item) => {
     item.appendChild(timeSelect);
 
     item.addEventListener('click', function () {
-       window.location.href = "http://127.0.0.1:5500/Movie_App/seats.html";              
+       window.location.href = "/seats.html";              
     })
   });  
 });

@@ -81,8 +81,11 @@ tableBody.forEach((e) => {
         cell.style = "background-color: #ffc107";
       }
     }
+    localStorage.setItem('seatArr', JSON.stringify(seatsArr))
   });
+  
 });
+
 
 const movieName = document.querySelector(".movie-name");
 const netPrice = document.querySelector(".net-price span");
@@ -120,6 +123,8 @@ function ticketPricing() {
     let grandTotalAmount =
       subTotalAmt + Number(convAmount) + Number(feeGstAmount);
     grandTotal.innerHTML = grandTotalAmount.toFixed(2);
+
+    localStorage.setItem('grandTotal', grandTotalAmount)
   }
 
   if (currentSeatType == "Classic") {
@@ -150,6 +155,8 @@ const orderFood = document.querySelector(".order-food");
 proceedBtn.addEventListener("click", function () {
   orderFood.classList.add("active");
   foodRender();
+  proceedBtn.style = 'display: none'
+  document.querySelector('.seats').style = 'display: none'
 });
 
 const foodContainer = document.querySelector(".food-container");
@@ -162,14 +169,14 @@ function foodRender() {
       nonVegCheckbox.checked = false;
       let vegItems = foodContainer
         .querySelectorAll(".veg")
-        .forEach((e) => (e.style = "display: visible"));
+        .forEach((e) => (e.style = "display: flex"));
       let nonVegItems = foodContainer
         .querySelectorAll(".nonVeg")
         .forEach((e) => (e.style = "display: none"));
     } else {
       foodContainer
         .querySelectorAll(".nonVeg")
-        .forEach((e) => (e.style = "display: visible"));
+        .forEach((e) => (e.style = "display: flex"));
     }
   });
 
@@ -178,14 +185,14 @@ function foodRender() {
       vegCheckbox.checked = false;
       let nonVegItems = foodContainer
         .querySelectorAll(".nonVeg")
-        .forEach((e) => (e.style = "display: visible"));
+        .forEach((e) => (e.style = "display: flex"));
       let vegItems = foodContainer
         .querySelectorAll(".veg")
         .forEach((e) => (e.style = "display: none"));
     } else {
       foodContainer
         .querySelectorAll(".veg")
-        .forEach((e) => (e.style = "display: visible"));
+        .forEach((e) => (e.style = "display: flex"));
     }
   });
 
@@ -242,7 +249,10 @@ function foodRender() {
     totalSum = prices.reduce((accumulator, currentValue) => {
       return accumulator + currentValue;
     }, 0);
-    document.querySelector(".cart-price").innerHTML = "₹" + totalSum;
+    
+    document.querySelector('.grand-total-amt').innerHTML = Number(localStorage.getItem('grandTotal')) + Number(totalSum)
+
+    document.querySelector(".cart-price").innerHTML = `₹ <span>${totalSum}</span>`;
     if (prices.length > 0) {
       document.querySelector(".cart-text").innerHTML =
         `${prices.length} Item Added`;
@@ -255,6 +265,8 @@ function foodRender() {
 
   minusBtn.forEach((e) => {
     e.addEventListener("click", function () {
+    const foodName = e.closest('div').previousElementSibling.querySelector('p').innerHTML
+    
       let qty = Number(e.nextElementSibling.innerHTML);
       if (qty !== 0) {
         qty -= 1;
@@ -268,7 +280,9 @@ function foodRender() {
         prices.splice(index, 1);
       }
       total();
-      removeSelectedFood()
+
+        let foodId  = foodData.find(e=> e.name == foodName)?.id
+        removeSelectedFood(foodId, foodName, qty, Number(getPrice))
     });
   });
 }
@@ -276,7 +290,6 @@ function foodRender() {
 let foodArr = []
 
 function addSelectedFood(id, name, qty, price) {
-  
   const hasOwn = foodArr.some(e => e.id === id)
   if (hasOwn) {
     const find = foodArr.find(e => e.id === id)
@@ -285,6 +298,7 @@ function addSelectedFood(id, name, qty, price) {
   }else {
     foodArr.push({id: id, name: name, qty: qty, price: price})
   }
+  
 
   let selectedFood = document.querySelector('.food-items')
   document.querySelector('.selected-food-items h4').style = 'display: block'
@@ -298,7 +312,44 @@ function addSelectedFood(id, name, qty, price) {
    </div>
     `
   })
-  
-  console.log(foodArr);
+
 }
 
+function removeSelectedFood(id, name, qty, price) {
+  if (qty > 0) {
+    const hasOwn = foodArr.some(e => e.id === id)
+    if (hasOwn) {
+      const find = foodArr.find(e => e.id === id)
+    find.qty = qty
+    find.price = qty * price
+  }else {
+    foodArr.push({id: id, name: name, qty: qty, price: price})
+  } 
+}else {
+  const index = foodArr.findIndex(e => e.id === id)
+  if (index !== -1) {
+    foodArr.splice(index, 1)
+  }
+}
+
+  let selectedFood = document.querySelector('.food-items')
+  document.querySelector('.selected-food-items h4').style = 'display: block'
+
+  selectedFood.innerHTML = ""
+  foodArr.map(e => {
+    selectedFood.innerHTML  += `
+    <div>
+    <p>${e.name}( x ${e.qty})</p>
+    <span>${e.price}</span>
+    </div>
+    `
+  })
+  
+}
+
+let continueBtn = document.querySelector('.continue-btn')
+
+
+continueBtn.addEventListener('click', function () {
+  window.location.href = "/ticket.html";
+})

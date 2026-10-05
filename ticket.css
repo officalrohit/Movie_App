@@ -1,0 +1,526 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+
+    background: #fff;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #111;
+}
+
+
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.ticket-page {
+    width: 100%;
+    max-width: 500px;
+
+    margin: 0 auto;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.invoice-header {
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.pvr-logo {
+    font-family: Arial, sans-serif;
+
+    font-size: 58px;
+    font-weight: 700;
+
+    letter-spacing: -6px;
+
+    color: #ffc400;
+
+    line-height: 1;
+}
+
+.company-name {
+    margin-top: 20px;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.separator {
+    margin: 3px 0;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: -2px;
+}
+
+.address {
+    font-size: 12px;
+
+    line-height: 1.25;
+
+    margin-top: 6px;
+}
+
+.tax-invoice {
+    margin-top: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   TICKET
+===================================== */
+
+.ticket {
+    width: 100%;
+
+    min-height: 290px;
+
+    display: flex;
+
+    position: relative;
+
+    margin-bottom: 20px;
+
+    border: 2px solid #555;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    background: #ffcc00;
+}
+
+
+/* =====================================
+   LEFT SIDE
+===================================== */
+
+.ticket-left {
+    width: 65%;
+
+    padding: 12px;
+
+    background: #ffcc00;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Ticket ID */
+.ticket-id {
+    font-size: 9px;
+
+    margin-bottom: 3px;
+}
+
+
+/* Movie */
+.movie-name {
+    font-size: 15px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* Ticket type */
+.ticket-type {
+    margin-top: 5px;
+
+    font-size: 8px;
+}
+
+
+/* =====================================
+   PRICE + PAYMENT
+===================================== */
+
+.ticket-details {
+    display: flex;
+
+    gap: 5px;
+
+    margin-top: 8px;
+}
+
+
+/* Price */
+.price-box {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 5px 7px;
+
+    border: 1px solid #111;
+
+    border-radius: 9px;
+
+    font-size: 8px;
+}
+
+
+.price-box > div {
+    display: flex;
+
+    justify-content: space-between;
+
+    line-height: 1.35;
+}
+
+
+.amount-paid {
+    border-top: 1px solid #111;
+
+    margin-top: 4px;
+
+    padding-top: 4px;
+}
+
+
+/* Payment */
+.payment-box {
+    width: 75px;
+
+    padding: 5px;
+
+    border: 1px solid #111;
+
+    border-radius: 6px;
+
+    text-align: center;
+
+    font-size: 8px;
+
+    line-height: 1.4;
+}
+
+.payment-method {
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   CUSTOMER DETAILS
+===================================== */
+
+.customer-details {
+    margin-top: 8px;
+
+    font-size: 7px;
+
+    line-height: 1.45;
+}
+
+.customer-details p {
+    margin: 0;
+}
+
+
+/* =====================================
+   PERFORATION
+===================================== */
+
+.perforation {
+    width: 0;
+
+    position: relative;
+
+    border-left: 2px dotted #777;
+
+    background: #fff;
+}
+
+
+/* Dots */
+.perforation span {
+    position: absolute;
+
+    left: -6px;
+
+    width: 10px;
+    height: 10px;
+
+    background: #555;
+
+    border-radius: 50%;
+}
+
+
+/* Dot positions */
+.perforation span:nth-child(1) {
+    top: 25%;
+}
+
+.perforation span:nth-child(2) {
+    top: 45%;
+}
+
+.perforation span:nth-child(3) {
+    top: 65%;
+}
+
+.perforation span:nth-child(4) {
+    top: 85%;
+}
+
+
+/* =====================================
+   RIGHT SIDE
+===================================== */
+
+.ticket-right {
+    width: 35%;
+
+    padding: 12px 10px;
+
+    background: #fff;
+
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Audi */
+.audi {
+    font-size: 16px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+
+/* Horizontal line */
+.ticket-line {
+    width: 100%;
+
+    height: 1px;
+
+    background: #555;
+
+    margin: 8px 0;
+}
+
+
+/* =====================================
+   SEAT INFO
+===================================== */
+
+.seat-info {
+    display: flex;
+
+    justify-content: space-around;
+
+    gap: 10px;
+}
+
+
+.seat-info div {
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+.seat-info small {
+    font-size: 9px;
+
+    color: #666;
+
+    margin-bottom: 3px;
+}
+
+
+.seat-info strong {
+    font-size: 19px;
+
+    font-weight: 400;
+
+    color: #e85b38;
+}
+
+
+/* =====================================
+   DATE / TIME
+===================================== */
+
+.ticket-date {
+    margin-top: 14px;
+
+    font-size: 10px;
+
+    color: #777;
+}
+
+
+.show-time {
+    margin-top: 3px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    color: #ed5738;
+}
+
+
+/* =====================================
+   QR
+===================================== */
+
+.qr-code {
+    margin-top: 2px;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+
+.qr-code img {
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .ticket-page {
+        max-width: 100%;
+    }
+
+    .pvr-logo {
+        font-size: 50px;
+    }
+
+    .ticket {
+        min-height: 270px;
+    }
+
+    .ticket-left {
+        padding: 9px;
+    }
+
+    .ticket-right {
+        padding: 9px 7px;
+    }
+
+    .movie-name {
+        font-size: 13px;
+    }
+
+    .audi {
+        font-size: 13px;
+    }
+
+    .seat-info strong {
+        font-size: 16px;
+    }
+
+    .show-time {
+        font-size: 16px;
+    }
+
+    .qr-code img {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 10px 6px;
+    }
+
+    .ticket {
+        min-height: 250px;
+
+        border-radius: 14px;
+    }
+
+    .ticket-left {
+        width: 64%;
+    }
+
+    .ticket-right {
+        width: 36%;
+    }
+
+    .movie-name {
+        font-size: 11px;
+    }
+
+    .ticket-type {
+        font-size: 7px;
+    }
+
+    .price-box,
+    .payment-box {
+        font-size: 6px;
+    }
+
+    .payment-box {
+        width: 62px;
+    }
+
+    .customer-details {
+        font-size: 6px;
+    }
+
+    .audi {
+        font-size: 11px;
+    }
+
+    .seat-info small {
+        font-size: 7px;
+    }
+
+    .seat-info strong {
+        font-size: 14px;
+    }
+
+    .ticket-date {
+        font-size: 8px;
+    }
+
+    .show-time {
+        font-size: 13px;
+    }
+
+    .qr-code img {
+        width: 55px;
+        height: 55px;
+    }
+}
