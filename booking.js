@@ -82,6 +82,7 @@ tableBody.forEach((e) => {
       }
     }
     localStorage.setItem('seatArr', JSON.stringify(seatsArr))
+    localStorage.setItem('selectedSeatType', selectedSeatType)
   });
   
 });
@@ -125,6 +126,7 @@ function ticketPricing() {
     grandTotal.innerHTML = grandTotalAmount.toFixed(2);
 
     localStorage.setItem('grandTotal', grandTotalAmount)
+    localStorage.setItem('subTotal', subTotalAmt)
   }
 
   if (currentSeatType == "Classic") {
@@ -226,6 +228,7 @@ function foodRender() {
 
   let prices = [];
   let totalSum = 0;
+  localStorage.setItem('cartPrice', totalSum)
 
   plusBtn.forEach((e) => {
     e.addEventListener("click", function () {
@@ -250,6 +253,7 @@ function foodRender() {
       return accumulator + currentValue;
     }, 0);
     
+    localStorage.setItem('cartPrice', totalSum)
     document.querySelector('.grand-total-amt').innerHTML = Number(localStorage.getItem('grandTotal')) + Number(totalSum)
 
     document.querySelector(".cart-price").innerHTML = `₹ <span>${totalSum}</span>`;

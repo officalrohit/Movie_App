@@ -30,14 +30,22 @@ let timingsArr = [
 
 let timingsDiv = document.querySelectorAll(".timings");
 timingsDiv.forEach((item) => {
+  
   timingsArr.map((e) => {
     let timeSelect = document.createElement("div");
     timeSelect.className = 'time'
     timeSelect.innerHTML = e;
     item.appendChild(timeSelect);
 
-    item.addEventListener('click', function () {
-       window.location.href = "/seats.html";              
-    })
   });  
 });
+
+let allTime = document.querySelectorAll('.time')
+
+allTime.forEach(e => {
+  e.addEventListener('click', function () {
+    window.location.href = "/seats.html";
+    localStorage.setItem('selectTime', e.innerHTML)
+    localStorage.setItem('selectedTheater', e.parentElement.parentElement.querySelector('.name').innerHTML)
+  })
+})
